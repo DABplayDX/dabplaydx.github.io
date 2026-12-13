@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DABplayDX</title>
+
+<!--HREFLANG--><link rel="alternate" hreflang="es" href="../index.html"><link rel="alternate" hreflang="en" href="index.html"><link rel="alternate" hreflang="fr" href="../fr/index.html"><link rel="alternate" hreflang="it" href="../it/index.html"><link rel="alternate" hreflang="de" href="../de/index.html"><link rel="alternate" hreflang="x-default" href="index.html"><!--/HREFLANG-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: la web de producto de una app de radio hecha por y para aficionados al DX
+   IDEA el panorama de la banda III que dibuja la propia app: cada bloque una barra, lo que se decodifica en verde
+   PICTURE un móvil con los resultados de un barrido delante del panorama 5A–13F a todo lo ancho
+   COLOUR los del logo: verde profundo #0f3d1c→#2e7d32, blanco, dorado #ffc107 de acento; ámbar y gris del panorama
+   TYPE Archivo 800 para títulos + Inter para el texto
+   LAYOUT portátil: título y texto arriba a la izquierda, móvil a la derecha montado sobre el panorama; móvil: título, móvil, panorama */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c140f);--ink:light-dark(#12201a,#e6efe9);--soft:light-dark(#4a5b52,#a9bbb0);--line:light-dark(#dfe7e2,#22322a);--card:light-dark(#f3f7f4,#131f18);--g1:#0f3d1c;--g2:#2e7d32;--g3:#43a047;--gold:#ffc107;--amber:#f9a825;--blue:#1565c0;--teal:#00798c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.2vw,58px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
+h3{font-size:19px;font-weight:600;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+nav{position:sticky;top:0;z-index:5;background:var(--g1);color:#fff;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:800 20px Archivo,sans-serif;text-decoration:none}
+.brand svg{width:36px;height:36px;border-radius:50%}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;opacity:.85;padding:8px 0}
+.lang{display:flex;gap:2px;order:3;font-size:13px;font-weight:600}
+.lang a{text-decoration:none;padding:8px 7px;border-radius:6px;opacity:.75;min-width:32px;text-align:center}
+.lang a:hover,.lang a:focus-visible{opacity:1;background:rgba(255,255,255,.12)}
+.lang a[aria-current]{opacity:1;background:rgba(255,255,255,.18)}
+.links a:hover,.links a:focus-visible{opacity:1;text-decoration:underline}
+.hero{background:linear-gradient(180deg,var(--g2),var(--g1) 78%);color:#fff;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:end}
+.lead{font-size:clamp(17px,1.6vw,19px);margin-top:18px;max-width:34em;color:#e2f2e5}
+.needs{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.needs span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 14px;font-size:14px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 clamp(28px,4vw,48px)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none}
+.btn.main{background:var(--gold);color:#1d1600}
+.btn.alt{border:1.5px solid rgba(255,255,255,.55);color:#fff}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.phone{justify-self:center;width:min(330px,100%);background:#0b0f0c;border-radius:38px;padding:12px;box-shadow:0 0 0 2px #2c3a31,0 30px 60px -20px rgba(0,0,0,.6);margin-bottom:-120px;position:relative;z-index:2}
+.scr{background:#121613;border-radius:28px;overflow:hidden;color:#e7ece8;font-size:12px;padding:14px 12px 16px}
+.sb{display:flex;justify-content:space-between;font-size:11px;opacity:.8;padding:0 6px 8px}
+.ah{display:flex;align-items:center;gap:8px;font:800 17px Archivo,sans-serif}
+.ah svg{width:28px;height:28px;border-radius:50%}
+.st{margin:8px 0;background:#1b2a1f;border-radius:10px;padding:7px 10px;font-size:12px}
+.tabs{display:flex;justify-content:space-between;font-size:11.5px;color:#8b948e;border-bottom:1px solid #2a312c;padding:6px 2px}
+.tabs b{color:var(--g3);border-bottom:2px solid var(--g3);padding-bottom:4px}
+.seg{display:grid;grid-template-columns:1fr 1.5fr 1fr;border:1px solid #3a423c;border-radius:20px;padding:3px;margin:10px 0;text-align:center;font-size:12px;color:#aab3ad}
+.seg b{background:rgba(255,255,255,.14);border-radius:16px;color:#6cc46c;padding:5px 0}
+.seg span{padding:5px 0}
+.sum{font-size:12px;margin:2px 0 6px}.sum i{font-style:normal;color:var(--g3);font-weight:600}
+.row{display:grid;grid-template-columns:3px 1fr;gap:7px;border-top:1px solid #262d28;padding:7px 0}
+.row .bar{border-radius:2px}
+.chips{display:flex;flex-wrap:wrap;gap:3px;align-items:center;font-family:ui-monospace,Consolas,monospace;font-size:10.5px}
+.c{padding:1px 4px;border-radius:3px;white-space:nowrap}
+.cb{background:#3a3a3a}.cm{background:#0e4a53;color:#9fe3ee;font-weight:700}.cs{background:#14335a;color:#a9c8f0}.cg{background:#1f4a22;color:#a5dca8}.ca{background:#5a4510;color:#fcd98a}.cr{background:#5a1a18;color:#f3a6a3}.cn{background:#245c28;color:#c9f5cb;font-weight:700}
+.meta{color:#8d978f;font-size:10.5px;margin-top:3px}
+.pano{position:relative;z-index:1;background:#0a2614;padding:150px max(5vw,16px) 22px;margin-inline:calc(-1*max(5vw,16px))}
+.bars{display:grid;grid-template-columns:repeat(38,minmax(0,1fr));gap:3px;align-items:end;height:150px;max-width:1240px;margin:0 auto;position:relative}
+.bars div{border-radius:2px 2px 0 0}
+.floor{position:absolute;left:0;right:0;border-top:1.5px dashed rgba(255,255,255,.35)}
+.labs,.grp{display:grid;grid-template-columns:repeat(38,minmax(0,1fr));gap:3px;max-width:1240px;margin:6px auto 0;text-align:center}
+.labs{font-size:10px;color:#9fc2a6}
+.grp{margin-top:4px;font:600 13px Inter,sans-serif;color:#e2f2e5}
+.grp span{border-top:1.5px solid rgba(159,194,166,.5);padding-top:3px}
+.cap{max-width:1240px;margin:10px auto 0;font-size:13px;color:#b8d4bd;display:flex;flex-wrap:wrap;gap:6px 18px}
+.cap i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.intro p+p{margin-top:14px}
+.steps{display:grid;gap:12px;counter-reset:s}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px 58px;position:relative}
+.steps div::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--g2);color:#fff;font:800 15px/30px Archivo,sans-serif;text-align:center}
+.steps p{color:var(--soft);font-size:15px;margin-top:4px}
+.sec{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:start;border-top:1px solid var(--line)}
+.sec .kick{color:var(--g3);font-weight:600;font-size:15px;margin-bottom:10px}
+.sec .txt>p{color:var(--soft);margin-top:14px;max-width:36em}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.f p{color:var(--soft);font-size:15px;margin-top:6px}
+.fig{position:relative;min-height:300px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:22px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:13px Inter,sans-serif;fill:var(--soft)}
+.dark{background:var(--g1);color:#fff;border:0}
+.dark .kick{color:var(--gold)}
+.dark .txt>p,.dark .f p{color:#cfe3d3}
+.dark .f{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
+.soon{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-top:8px}
+.soon b{font-family:Archivo,sans-serif;font-size:20px}
+.soon p{color:var(--soft);flex:1 1 280px}
+footer{background:var(--g1);color:#cfe3d3;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+.facts div{padding:20px clamp(12px,2vw,24px);box-shadow:inset -1px 0 var(--line),inset 0 -1px var(--line)}
+.facts b{display:block;font:800 clamp(26px,3vw,34px)/1.1 Archivo,sans-serif;color:var(--g2)}
+.facts span{color:var(--soft);font-size:15px}
+.warn{margin-top:18px;background:color-mix(in srgb,var(--gold) 18%,var(--bg));border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:12px;padding:14px 16px;color:var(--ink);max-width:36em}
+.kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kit .f h3{display:flex;gap:10px;align-items:baseline}
+.kit code{font:13px ui-monospace,Consolas,monospace;background:color-mix(in srgb,var(--g3) 14%,transparent);padding:1px 5px;border-radius:4px;white-space:nowrap}
+.gl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px;margin:0}
+.gl div{border-top:1px solid var(--line);padding-top:12px}
+.gl dt{font-weight:600}.gl dd{margin:4px 0 0;color:var(--soft);font-size:15px}
+.faq{display:grid;gap:10px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 18px}
+.faq summary{cursor:pointer;font-weight:600;padding:14px 0;min-height:44px;list-style-position:outside}
+.faq summary:focus-visible{outline:2px solid var(--g3);outline-offset:4px;border-radius:4px}
+.faq p{color:var(--soft);padding-bottom:16px;font-size:15px}
+@media(max-width:900px){.gl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.hero .wrap,.intro,.sec{grid-template-columns:minmax(0,1fr)}.phone{margin-bottom:-110px}.labs{display:none}}
+@media(max-width:600px){.feat,.kit,.gl{grid-template-columns:minmax(0,1fr)}.lang{order:0;margin-left:auto}.links{order:4;margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;font-size:14px}.links a{flex:none}.bars{height:110px;gap:2px}.grp{gap:2px;font-size:12px}.pano{padding-top:130px}}
+@media(prefers-reduced-motion:no-preference){.bars div{transform-origin:bottom;animation:up .9s cubic-bezier(.2,.8,.2,1) both}@keyframes up{from{transform:scaleY(.05)}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e7d32"/><stop offset="1" stop-color="#0f3d1c"/></linearGradient>
+    <symbol id="logo" viewBox="15 15 78 78">
+      <rect x="0" y="0" width="108" height="108" fill="url(#lg)"/>
+      <g transform="translate(0 -1.33)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M61.78,36.22 A11,11 0 0 1 61.78,51.78 M46.22,36.22 A11,11 0 0 0 46.22,51.78" stroke-width="4"/>
+        <path d="M67.43,30.57 A19,19 0 0 1 67.43,57.43 M40.57,30.57 A19,19 0 0 0 40.57,57.43" stroke-width="4"/>
+        <circle cx="54" cy="44" r="4.5" fill="#ffc107" stroke="none"/>
+        <path d="M40,64 L40,80 M40,64 L44,64 A8,8 0 0 1 44,80 L40,80" stroke-width="4.2"/>
+        <path d="M58,64 L69,80 M69,64 L58,80" stroke-width="4.2"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<nav><div class="wrap">
+  <a class="brand" href="#inicio"><svg><use href="#logo"/></svg>DABplayDX</a>
+  <!--LANGS--><div class="lang"><a href="../index.html" lang="es">ES</a><a href="index.html" lang="en" aria-current="page">EN</a><a href="../fr/index.html" lang="fr">FR</a><a href="../it/index.html" lang="it">IT</a><a href="../de/index.html" lang="de">DE</a></div><!--/LANGS-->
+  <div class="links"><a href="#necesitas">What you need</a><a href="#escuchar">Listen</a><a href="#dx">DX</a><a href="#bitacora">Logbook</a><a href="#transmisores">Transmitters</a><a href="#mas">More</a><a href="#empezar">Get started</a><a href="#dudas">FAQ</a></div>
+</div></nav>
+
+<header class="hero band" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1>DAB+ radio on your Android, and everything that comes from afar</h1>
+      <p class="lead">DABplayDX turns your phone or tablet into a complete DAB+ receiver with a USB stick. Use it to listen to digital radio with its images and text, and to chase DX: sweep the band, identify every transmitter and keep track of everything you receive.</p>
+      <div class="needs"><span>Android 8 or later</span><span>USB DAB receiver for Android (not RTL-SDR)</span><span>OTG cable</span><span>Band III antenna</span></div>
+      <div class="cta"><a class="btn main" href="#empezar">How to get started</a><a class="btn alt" href="#necesitas">What you need</a></div>
+    </div>
+    <div class="phone" role="img" aria-label="DABplayDX screen with the results of a sweep">
+      <div class="scr">
+        <div class="sb"><span>21:04</span><span>93 %</span></div>
+        <div class="ah"><svg><use href="#logo"/></svg>DABplayDX</div>
+        <div class="st">Receiving <b>Métropolitain 1</b> 🇫🇷</div>
+        <div class="tabs"><span>Stations</span><span>Ensemble</span><span>Multimedia</span><b>DX</b></div>
+        <div class="seg"><b>Hunt</b><span>Logbook (18)</span><span>Social</span></div>
+        <div class="sum">4 ensembles · <i>1 new</i> · max. 892 km</div>
+        <div id="rows"></div>
+      </div>
+    </div>
+  </div>
+  <div class="pano" aria-label="VHF Band III panorama from an example sweep">
+    <div class="bars" id="bars"><div class="floor" style="bottom:16%"></div></div>
+    <div class="labs" id="labs" aria-hidden="true"></div>
+    <div class="grp" id="grp" aria-hidden="true"></div>
+    <div class="cap"><span><i style="background:var(--g3)"></i>Decoded</span><span><i style="background:var(--amber)"></i>DAB signal, not decoded</span><span><i style="background:#56645b"></i>No DAB signal</span><span>Dashed line: noise floor</span></div>
+  </div>
+</header>
+
+<div class="facts" aria-label="Key facts">
+  <div><b>38 blocks</b><span>from 5A to 13F, all of Band III</span></div>
+  <div><b>174–240 MHz</b><span>covered by every sweep</span></div>
+  <div><b>CSV · PDF · KML</b><span>to export your logbook</span></div>
+  <div><b>200 sessions</b><span>of sweeps saved for comparing</span></div>
+  <div><b>5 languages</b><span>Spanish, English, French, Italian and German</span></div>
+</div>
+
+<section class="band" id="que-es"><div class="wrap intro">
+  <div>
+    <h2>A complete DAB+ receiver, built for DXers too</h2>
+  </div>
+  <div>
+    <p>Plug in the receiver, run the first scan and you get every station grouped by ensemble, with its logo, text and slideshow. So far, a good radio.</p>
+    <p>The difference is everything else: DABplayDX measures every Band III block, reads the TII codes to tell which transmitter each ensemble comes from, how far away and in which direction, and logs it all with a map, statistics and export in the formats the DX community uses.</p>
+    <p class="note">The screens and the panorama on this page are examples.</p>
+  </div>
+</div></section>
+
+<section class="band" id="necesitas"><div class="wrap sec">
+  <div class="txt">
+    <div class="kick">What you need</div>
+    <h2>Four things, and the radio plays</h2>
+    <p>The app doesn’t use the phone’s FM radio or the internet for audio: everything comes through the USB receiver, like a hi‑fi tuner.</p>
+    <p class="warn"><b>It does not work with RTL-SDR.</b> SDR sticks (RTL2832U and similar) are not supported: DABplayDX works only with USB DAB receivers made for Android, which decode the signal themselves.</p>
+  </div>
+  <div class="kit">
+    <div class="f"><h3>Android 8 or later</h3><p>A phone or tablet with USB OTG, i.e. able to power a USB device. On tablets the interface is enlarged automatically.</p></div>
+    <div class="f"><h3>USB DAB receiver</h3><p>Sticks with these USB IDs: <code>16C0:05DC</code> (those with a RaonTech chip), <code>1D19:110D</code>, <code>0FD9:004C</code> and <code>0416:B003</code>. If you plug in another one, the app tells you it isn’t supported. RTL-SDR sticks won’t work.</p></div>
+    <div class="f"><h3>OTG cable</h3><p>From the stick’s plug to the device’s USB‑C or micro‑USB port. For long sessions, one with a charging input is better.</p></div>
+    <div class="f"><h3>Band III antenna</h3><p>An indoor one is enough for local stations. For DX, a rotatable outdoor antenna: the app has a screen for aiming it.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="escuchar"><div class="wrap sec">
+  <div class="txt">
+    <div class="kick">Listen</div>
+    <h2>Digital radio, with everything it broadcasts</h2>
+    <p>Each station comes with its logo, the text it sends and the images of its slideshow. Favourites are one tap away at the top, and the radio turns on and off without opening the app.</p>
+  </div>
+  <div class="feat">
+    <div class="f"><h3>Player and Details</h3><p>Slides, live text and a Details sheet with the technical data: format, bitrate, signal, transmitters, audio analysis. Share it as an image or PDF.</p></div>
+    <div class="f"><h3>Without opening the app</h3><p>A Quick Settings tile and a home-screen widget start the last station or stop it. In the notification shade, on the lock screen and in the car, long text scrolls through in chunks so you can read it all.</p></div>
+    <div class="f"><h3>Multimedia</h3><p>Received slides are kept between sessions and open full screen with zoom. And under each station, what’s playing right now on the others.</p></div>
+    <div class="f"><h3>Favourites and what’s new</h3><p>Numbered, reorderable favourites in a strip you can hide, and a view of what has changed since the last scan: new stations, renamed ones or those that went off air.</p></div>
+    <div class="f"><h3>Record and save songs</h3><p>Record the audio exactly as it arrives (MP2 or AAC) and keep a history of what plays, with title and artist when the station uses DL+.</p></div>
+    <div class="f"><h3>Your way</h3><p>Per-station equaliser, sleep timer, traffic and news announcements, and resume the last station when you plug in the receiver.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="multiplex"><div class="wrap sec">
+  <div class="txt">
+    <div class="kick">Ensemble</div>
+    <h2>Open any block and look inside</h2>
+    <p>Tune a block and the app tells you right away whether there’s a signal, whether it’s weak or whether there’s nothing. Once it decodes it, it shows everything inside.</p>
+  </div>
+  <div class="feat">
+    <div class="f"><h3>Contents and capacity</h3><p>Stations with bitrate and format, data services, subchannels with their protection level, and the capacity units used and free.</p></div>
+    <div class="f"><h3>Changes and SPI logos</h3><p>What changes from one reading to the next, and over-the-air download of the logos and data the ensemble publishes.</p></div>
+  </div>
+</div></section>
+
+<section class="band dark" id="dx"><div class="wrap sec" style="border:0">
+  <div class="txt">
+    <div class="kick">DX › Hunt</div>
+    <h2>Sweep the band and see what’s coming in</h2>
+    <p>The sweep goes through the chosen blocks, measures each one and logs the ensembles it decodes. From each location the app learns what’s usual, and anything new or rare stands out as soon as it appears.</p>
+  </div>
+  <div class="feat">
+    <div class="f"><h3>Continuous or scheduled sweep</h3><p>One round, one after another until you stop it, or at the times you choose without interrupting what you’re listening to. On each block it waits longer or shorter depending on what it has given before from your area.</p></div>
+    <div class="f"><h3>Manual sweep</h3><p>Step through blocks with two arrows and see level, second-by-second SNR and the ensemble name instantly, along with the last ones identified on each block.</p></div>
+    <div class="f"><h3>Watch a block</h3><p>The receiver stays on one block and logs sync, level and SNR every minute, with a graphical report at the end.</p></div>
+    <div class="f"><h3>Usual, occasional or rare</h3><p>After a few sweeps from the same place, each ensemble is classed by how often it comes in. Rare usually means propagation.</p></div>
+    <div class="f"><h3>Align the antenna</h3><p>SNR and level in large type, the peak reached and a beep that rises with the signal, so you can turn the antenna without looking at the phone.</p></div>
+    <div class="f"><h3>Forecast, map and targets</h3><p>Hourly tropospheric forecast with an alert when a high index is expected, a map of Europe’s transmitters and the ensembles you haven’t received yet, nearest first.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="bitacora"><div class="wrap sec">
+  <div class="txt">
+    <div class="kick">DX › Logbook</div>
+    <h2>Everything received, logged automatically</h2>
+    <p>Every ensemble that comes in – by sweep, scan, watch or simply tuning it – is logged with its signal, its transmitters, the date and the place you received it from.</p>
+    <div class="fig" id="rose" aria-label="Example bearing rose with the directions of catches"><svg id="roseSvg"></svg></div>
+    <p class="note">Bearing rose from the Summary: the directions your catches come from.</p>
+  </div>
+  <div class="feat">
+    <div class="f"><h3>By day, with records</h3><p>One ensemble per row, grouped by day with each day’s maximum distance, a podium of the farthest and records by country.</p></div>
+    <div class="f"><h3>Filters and places</h3><p>Last hours, dates, the places you received from and the ensemble’s country, all combinable.</p></div>
+    <div class="f"><h3>Map and summary</h3><p>Your catches on the map with a line to each transmitter, and a summary with countries, the best day, the hours and the bearing rose.</p></div>
+    <div class="f"><h3>Sessions</h3><p>Every sweep is saved so you can compare it with another or see in how many each TII appears.</p></div>
+    <div class="f"><h3>Export</h3><p>CSV table in the DX community’s standard format, PDF with map and table, and KML for Google Earth.</p></div>
+    <div class="f"><h3>History of each ensemble</h3><p>First and last time, best signal, trend, reception periods with notes and all its transmitters.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="transmisores"><div class="wrap sec">
+  <div class="txt">
+    <div class="kick">Transmitters</div>
+    <h2>Know where every signal comes from</h2>
+    <p>Every DAB transmitter sends a TII code. Using the transmitter lists, the app puts each ensemble on the map with its distance and bearing, and remembers where you received it from so distances stay right even when you move.</p>
+  </div>
+  <div class="feat">
+    <div class="f"><h3>Presence of each TII</h3><p>When several transmitters come in at once, a pill shows in what share of the readings each one appears; turn the antenna and watch it change.</p></div>
+    <div class="f"><h3>Public lists and your own</h3><p>The public list ships with the app and gets updated; plus your own transmitter list, editable and importable as CSV.</p></div>
+    <div class="f"><h3>Doubtful TIIs</h3><p>Those caused by interference are excluded, and sessions show in how many sweeps each one appears.</p></div>
+    <div class="f"><h3>Alerts</h3><p>DX alert when you receive an ensemble you’ve never logged, one that comes back or an opening in progress, with sound and a different vibration for each, also via Telegram.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="mas"><div class="wrap sec">
+  <div class="txt">
+    <div class="kick">And also</div>
+    <h2>From the sofa, at night and your way</h2>
+  </div>
+  <div class="feat">
+    <div class="f"><h3>Web access</h3><p>Control the app from the browser of a computer, tablet or TV on the same Wi‑Fi: player, sweep, logbook, Details and map.</p></div>
+    <div class="f"><h3>Appearance</h3><p>Light, dark or “Red night mode” theme to keep your night vision, six accent colours and a choice of interface size; on tablets, larger by default.</p></div>
+    <div class="f"><h3>Kilometres or miles</h3><p>Every distance in the unit you prefer, your country’s by default: logbook, maps, records, PDF and KML.</p></div>
+    <div class="f"><h3>Five languages</h3><p>Spanish, English, French, Italian and German, with dates written the way each language does, a full user guide with search and an introduction on first launch.</p></div>
+    <div class="f"><h3>Backups</h3><p>Stations, logos, logbook, sessions and places in one backup you can restore on another device, with an automatic weekly backup.</p></div>
+    <div class="f"><h3>Your data stays on your device</h3><p>Location, logbook and settings are stored only on the device. The app’s privacy policy explains which services it connects to and why.</p></div>
+    <div class="f"><h3>Help at hand</h3><p>User guide with search, “Help and contact” with email, a Telegram group and “Report a bug”, which attaches the app’s log.</p></div>
+    <div class="f"><h3>Screen on</h3><p>While the app is open, only during sweeps and watches, or as the system decides; always when aligning the antenna.</p></div>
+  </div>
+</div>
+<div class="wrap soon" style="margin-top:28px"><b>Social, coming soon</b><p>A space to share the ensembles you catch with other enthusiasts and see what they receive.</p></div>
+</section>
+
+<section class="band" id="empezar" style="border-top:1px solid var(--line)"><div class="wrap intro">
+  <div>
+    <h2>How to get started</h2>
+    <p class="note" style="font-size:15px;margin-top:14px">You need a supported USB DAB receiver, an OTG cable and an antenna for VHF Band III (174 to 240 MHz).</p>
+  </div>
+  <div class="steps">
+    <div><h3>Plug in the receiver</h3><p>Plug the stick in with the OTG cable and accept the USB permission. The status line will say “ready”.</p></div>
+    <div><h3>Run the first scan</h3><p>In Stations, tap “Scan”: in about 3 minutes it goes through the band and saves every station by ensemble.</p></div>
+    <div><h3>Set your location</h3><p>The introduction on first launch asks for it (or later, in Settings › My location). With it the app works out distances and bearings, decides what counts as DX and suggests targets.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="glosario" style="border-top:1px solid var(--line)"><div class="wrap">
+  <h2>Words you’ll see in the app</h2>
+  <dl class="gl" style="margin-top:24px">
+    <div><dt>Ensemble</dt><dd>A bundle of stations carried together on one frequency (also called a multiplex). It is identified by its EId.</dd></div>
+    <div><dt>Block</dt><dd>Each Band III frequency, from 5A to 13F. One block carries one ensemble.</dd></div>
+    <div><dt>TII</dt><dd>The code each transmitter sends. It tells you where the signal comes from.</dd></div>
+    <div><dt>SNR</dt><dd>Signal-to-noise ratio in dB: the real measure of quality. Higher is better.</dd></div>
+    <div><dt>CER</dt><dd>Errors in the signal. Lower is better.</dd></div>
+    <div><dt>dBm and level</dt><dd>The input level, which includes noise, and coverage from 0 to 5 bars.</dd></div>
+    <div><dt>DLS and DL+</dt><dd>The text the station sends; with DL+, split into title and artist.</dd></div>
+    <div><dt>SPI</dt><dd>Station logos and data the ensemble broadcasts over the air.</dd></div>
+    <div><dt>Tropo</dt><dd>Tropospheric propagation: when the weather lets signals arrive from hundreds of kilometres away.</dd></div>
+  </dl>
+</div></section>
+
+<section class="band" id="dudas" style="border-top:1px solid var(--line)"><div class="wrap intro">
+  <div>
+    <h2>Frequently asked questions</h2>
+    <p class="note" style="font-size:15px;margin-top:14px">They’re all in the app’s User guide, in more detail. If you can’t find the answer, write to <b>dabplaydx@gmail.com</b>.</p>
+  </div>
+  <div class="faq">
+    <details><summary>Does an RTL-SDR stick work?</summary><p>No. DABplayDX only works with USB DAB receivers for Android (those in “What you need”). RTL-SDR and other SDR receivers are not supported.</p></details>
+    <details><summary>The receiver doesn’t show up</summary><p>Check the OTG cable and accept the USB permission Android asks for. If the status line says “error”, unplug the stick and plug it in again.</p></details>
+    <details><summary>It stops in the background or with the screen off</summary><p>Some manufacturers close apps to save battery. In the system settings, remove DABplayDX from battery optimisation and allow it to run in the background.</p></details>
+    <details><summary>There’s a signal but the ensemble isn’t decoded</summary><p>DAB energy is arriving, but not enough to decode. Align the antenna from DX › Hunt › Antenna or wait for propagation to improve.</p></details>
+    <details><summary>A local ensemble shows up as a catch</summary><p>The logbook records everything received, local ones included. Use “Exclude” in the Logbook so the sweep stops logging it, and mark it as local in Stations so it no longer counts as DX.</p></details>
+    <details><summary>Is a TII that shows up only once real?</summary><p>It may be propagation or interference. Select several sweeps in Sessions and see in how many it appears: if it repeats, it’s almost certainly real.</p></details>
+    <details><summary>How do I move everything to another device?</summary><p>Settings › Share backup and, on the other one, Settings › Restore backup. Recordings are moved separately from Multimedia › Recordings › Export.</p></details>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <a class="brand" href="#inicio" style="color:#fff"><svg><use href="#logo"/></svg>DABplayDX</a>
+  <span>DAB+ radio and DX for Android · Made in Spain</span>
+  <a href="mailto:dabplaydx@gmail.com">dabplaydx@gmail.com</a>
+</div></footer>
+
+<script>
+{
+const rows=[
+  {t:"21:04",b:"10B",n:"Métropolitain 1",f:"🇫🇷",s:13,lv:1,cer:770,snr:"7.9",km:892,c:"France",tii:"2119",nu:true},
+  {t:"21:03",b:"10D",n:"BAYONNE 10D",f:"🇫🇷",s:13,lv:4,cer:350,snr:"10.7",km:31,c:"France",tii:"0210"},
+  {t:"21:03",b:"8B",n:"BAYONNE 8B",f:"🇫🇷",s:12,lv:5,cer:190,snr:"11.4",km:51,c:"France",tii:"0410, 0401"},
+  {t:"21:02",b:"7D",n:"spaindab.com SSE",f:"🇪🇸",s:22,lv:5,cer:0,snr:"22.9",km:9,c:"Spain",tii:"2001"}
+];
+const lc=v=>v>=4?"cg":v>=2?"ca":"cr", cc=v=>v<300?"cg":v<=800?"ca":"cr", sc=v=>parseFloat(v)>=15?"cg":parseFloat(v)>=9?"ca":"cr";
+document.getElementById("rows").innerHTML=rows.map(r=>`<div class="row" style="${r.nu?"":"opacity:.62"}"><div class="bar" style="background:${r.nu?"var(--g3)":"transparent"}"></div><div>
+<div class="chips"><span class="c cb">${r.b}</span><span class="c cm">${r.n}</span>${r.f}<span class="c cs">${r.s} stations</span>${r.nu?'<span class="c cn">NEW</span>':""}</div>
+<div class="chips" style="margin-top:4px">${r.t} <span class="c ${lc(r.lv)}">level ${r.lv}/5</span><span class="c ${cc(r.cer)}">CER ${r.cer}</span><span class="c ${sc(r.snr)}">SNR ${r.snr}</span></div>
+<div class="meta">${r.c} · ${r.km} km · TII ${r.tii}</div></div></div>`).join("");
+
+const blocks=[];for(let n=5;n<=13;n++)for(const l of n===13?"ABCDEF":"ABCD")blocks.push(n+l);
+const dec={"5B":62,"5C":66,"7D":88,"8B":64,"10B":30,"10D":56,"12A":22},amb={"6C":20,"11C":17,"9A":15};
+let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+const bars=document.getElementById("bars");
+bars.insertAdjacentHTML("beforeend",blocks.map((b,i)=>{const h=dec[b]??amb[b]??(6+rnd()*9);const col=dec[b]?(dec[b]>50?"var(--g3)":"#7cb342"):amb[b]?"var(--amber)":"#56645b";return `<div title="${b}" style="height:${h}%;background:${col};animation-delay:${i*18}ms"></div>`}).join(""));
+// Letras de cada bloque en una fila y, debajo, el número del canal abarcando sus bloques (5 a 12: A–D; 13: A–F)
+document.getElementById("labs").innerHTML=blocks.map(b=>`<span>${b.slice(-1)}</span>`).join("");
+let g="";for(let n=5;n<=13;n++)g+=`<span style="grid-column:span ${n===13?6:4}">${n}</span>`;
+document.getElementById("grp").innerHTML=g;
+
+const svg=document.getElementById("roseSvg");
+const dirs=[3,5,9,14,6,2,1,1,0,0,1,2,4,7,12,8];
+const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;const cx=W/2,cy=H/2+4,R=Math.min(W,H)/2-34,mx=Math.max(...dirs);let o="";
+  for(const k of[.33,.66,1])o+=`<circle cx="${cx}" cy="${cy}" r="${R*k}" fill="none" stroke="var(--line)"/>`;
+  dirs.forEach((v,i)=>{const a0=(i*22.5-11.25-90)*Math.PI/180,a1=(i*22.5+11.25-90)*Math.PI/180,r=R*v/mx;if(!v)return;
+    o+=`<path d="M${cx},${cy} L${cx+r*Math.cos(a0)},${cy+r*Math.sin(a0)} A${r},${r} 0 0 1 ${cx+r*Math.cos(a1)},${cy+r*Math.sin(a1)} Z" fill="${v===mx?"var(--g3)":"color-mix(in srgb,var(--g3) 45%,transparent)"}"/>`});
+  [["N",0],["E",90],["S",180],["W",270]].forEach(([t,a])=>{const r=R+16,x=cx+r*Math.cos((a-90)*Math.PI/180),y=cy+r*Math.sin((a-90)*Math.PI/180);o+=`<text x="${x}" y="${y+4}" text-anchor="middle">${t}</text>`});
+  svg.innerHTML=o};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+}
+</script>
+</body>
+</html>

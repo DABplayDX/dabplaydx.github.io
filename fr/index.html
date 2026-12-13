@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DABplayDX</title>
+
+<!--HREFLANG--><link rel="alternate" hreflang="es" href="../index.html"><link rel="alternate" hreflang="en" href="../en/index.html"><link rel="alternate" hreflang="fr" href="index.html"><link rel="alternate" hreflang="it" href="../it/index.html"><link rel="alternate" hreflang="de" href="../de/index.html"><link rel="alternate" hreflang="x-default" href="../en/index.html"><!--/HREFLANG-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: la web de producto de una app de radio hecha por y para aficionados al DX
+   IDEA el panorama de la banda III que dibuja la propia app: cada bloque una barra, lo que se decodifica en verde
+   PICTURE un móvil con los resultados de un barrido delante del panorama 5A–13F a todo lo ancho
+   COLOUR los del logo: verde profundo #0f3d1c→#2e7d32, blanco, dorado #ffc107 de acento; ámbar y gris del panorama
+   TYPE Archivo 800 para títulos + Inter para el texto
+   LAYOUT portátil: título y texto arriba a la izquierda, móvil a la derecha montado sobre el panorama; móvil: título, móvil, panorama */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c140f);--ink:light-dark(#12201a,#e6efe9);--soft:light-dark(#4a5b52,#a9bbb0);--line:light-dark(#dfe7e2,#22322a);--card:light-dark(#f3f7f4,#131f18);--g1:#0f3d1c;--g2:#2e7d32;--g3:#43a047;--gold:#ffc107;--amber:#f9a825;--blue:#1565c0;--teal:#00798c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.2vw,58px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
+h3{font-size:19px;font-weight:600;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+nav{position:sticky;top:0;z-index:5;background:var(--g1);color:#fff;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:800 20px Archivo,sans-serif;text-decoration:none}
+.brand svg{width:36px;height:36px;border-radius:50%}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;opacity:.85;padding:8px 0}
+.lang{display:flex;gap:2px;order:3;font-size:13px;font-weight:600}
+.lang a{text-decoration:none;padding:8px 7px;border-radius:6px;opacity:.75;min-width:32px;text-align:center}
+.lang a:hover,.lang a:focus-visible{opacity:1;background:rgba(255,255,255,.12)}
+.lang a[aria-current]{opacity:1;background:rgba(255,255,255,.18)}
+.links a:hover,.links a:focus-visible{opacity:1;text-decoration:underline}
+.hero{background:linear-gradient(180deg,var(--g2),var(--g1) 78%);color:#fff;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:end}
+.lead{font-size:clamp(17px,1.6vw,19px);margin-top:18px;max-width:34em;color:#e2f2e5}
+.needs{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.needs span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 14px;font-size:14px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 clamp(28px,4vw,48px)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none}
+.btn.main{background:var(--gold);color:#1d1600}
+.btn.alt{border:1.5px solid rgba(255,255,255,.55);color:#fff}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.phone{justify-self:center;width:min(330px,100%);background:#0b0f0c;border-radius:38px;padding:12px;box-shadow:0 0 0 2px #2c3a31,0 30px 60px -20px rgba(0,0,0,.6);margin-bottom:-120px;position:relative;z-index:2}
+.scr{background:#121613;border-radius:28px;overflow:hidden;color:#e7ece8;font-size:12px;padding:14px 12px 16px}
+.sb{display:flex;justify-content:space-between;font-size:11px;opacity:.8;padding:0 6px 8px}
+.ah{display:flex;align-items:center;gap:8px;font:800 17px Archivo,sans-serif}
+.ah svg{width:28px;height:28px;border-radius:50%}
+.st{margin:8px 0;background:#1b2a1f;border-radius:10px;padding:7px 10px;font-size:12px}
+.tabs{display:flex;justify-content:space-between;font-size:11.5px;color:#8b948e;border-bottom:1px solid #2a312c;padding:6px 2px}
+.tabs b{color:var(--g3);border-bottom:2px solid var(--g3);padding-bottom:4px}
+.seg{display:grid;grid-template-columns:1fr 1.5fr 1fr;border:1px solid #3a423c;border-radius:20px;padding:3px;margin:10px 0;text-align:center;font-size:12px;color:#aab3ad}
+.seg b{background:rgba(255,255,255,.14);border-radius:16px;color:#6cc46c;padding:5px 0}
+.seg span{padding:5px 0}
+.sum{font-size:12px;margin:2px 0 6px}.sum i{font-style:normal;color:var(--g3);font-weight:600}
+.row{display:grid;grid-template-columns:3px 1fr;gap:7px;border-top:1px solid #262d28;padding:7px 0}
+.row .bar{border-radius:2px}
+.chips{display:flex;flex-wrap:wrap;gap:3px;align-items:center;font-family:ui-monospace,Consolas,monospace;font-size:10.5px}
+.c{padding:1px 4px;border-radius:3px;white-space:nowrap}
+.cb{background:#3a3a3a}.cm{background:#0e4a53;color:#9fe3ee;font-weight:700}.cs{background:#14335a;color:#a9c8f0}.cg{background:#1f4a22;color:#a5dca8}.ca{background:#5a4510;color:#fcd98a}.cr{background:#5a1a18;color:#f3a6a3}.cn{background:#245c28;color:#c9f5cb;font-weight:700}
+.meta{color:#8d978f;font-size:10.5px;margin-top:3px}
+.pano{position:relative;z-index:1;background:#0a2614;padding:150px max(5vw,16px) 22px;margin-inline:calc(-1*max(5vw,16px))}
+.bars{display:grid;grid-template-columns:repeat(38,minmax(0,1fr));gap:3px;align-items:end;height:150px;max-width:1240px;margin:0 auto;position:relative}
+.bars div{border-radius:2px 2px 0 0}
+.floor{position:absolute;left:0;right:0;border-top:1.5px dashed rgba(255,255,255,.35)}
+.labs,.grp{display:grid;grid-template-columns:repeat(38,minmax(0,1fr));gap:3px;max-width:1240px;margin:6px auto 0;text-align:center}
+.labs{font-size:10px;color:#9fc2a6}
+.grp{margin-top:4px;font:600 13px Inter,sans-serif;color:#e2f2e5}
+.grp span{border-top:1.5px solid rgba(159,194,166,.5);padding-top:3px}
+.cap{max-width:1240px;margin:10px auto 0;font-size:13px;color:#b8d4bd;display:flex;flex-wrap:wrap;gap:6px 18px}
+.cap i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.intro p+p{margin-top:14px}
+.steps{display:grid;gap:12px;counter-reset:s}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px 58px;position:relative}
+.steps div::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--g2);color:#fff;font:800 15px/30px Archivo,sans-serif;text-align:center}
+.steps p{color:var(--soft);font-size:15px;margin-top:4px}
+.sec{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:start;border-top:1px solid var(--line)}
+.sec .kick{color:var(--g3);font-weight:600;font-size:15px;margin-bottom:10px}
+.sec .txt>p{color:var(--soft);margin-top:14px;max-width:36em}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.f p{color:var(--soft);font-size:15px;margin-top:6px}
+.fig{position:relative;min-height:300px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:22px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:13px Inter,sans-serif;fill:var(--soft)}
+.dark{background:var(--g1);color:#fff;border:0}
+.dark .kick{color:var(--gold)}
+.dark .txt>p,.dark .f p{color:#cfe3d3}
+.dark .f{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
+.soon{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-top:8px}
+.soon b{font-family:Archivo,sans-serif;font-size:20px}
+.soon p{color:var(--soft);flex:1 1 280px}
+footer{background:var(--g1);color:#cfe3d3;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+.facts div{padding:20px clamp(12px,2vw,24px);box-shadow:inset -1px 0 var(--line),inset 0 -1px var(--line)}
+.facts b{display:block;font:800 clamp(26px,3vw,34px)/1.1 Archivo,sans-serif;color:var(--g2)}
+.facts span{color:var(--soft);font-size:15px}
+.warn{margin-top:18px;background:color-mix(in srgb,var(--gold) 18%,var(--bg));border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:12px;padding:14px 16px;color:var(--ink);max-width:36em}
+.kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kit .f h3{display:flex;gap:10px;align-items:baseline}
+.kit code{font:13px ui-monospace,Consolas,monospace;background:color-mix(in srgb,var(--g3) 14%,transparent);padding:1px 5px;border-radius:4px;white-space:nowrap}
+.gl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px;margin:0}
+.gl div{border-top:1px solid var(--line);padding-top:12px}
+.gl dt{font-weight:600}.gl dd{margin:4px 0 0;color:var(--soft);font-size:15px}
+.faq{display:grid;gap:10px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 18px}
+.faq summary{cursor:pointer;font-weight:600;padding:14px 0;min-height:44px;list-style-position:outside}
+.faq summary:focus-visible{outline:2px solid var(--g3);outline-offset:4px;border-radius:4px}
+.faq p{color:var(--soft);padding-bottom:16px;font-size:15px}
+@media(max-width:900px){.gl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.hero .wrap,.intro,.sec{grid-template-columns:minmax(0,1fr)}.phone{margin-bottom:-110px}.labs{display:none}}
+@media(max-width:600px){.feat,.kit,.gl{grid-template-columns:minmax(0,1fr)}.lang{order:0;margin-left:auto}.links{order:4;margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;font-size:14px}.links a{flex:none}.bars{height:110px;gap:2px}.grp{gap:2px;font-size:12px}.pano{padding-top:130px}}
+@media(prefers-reduced-motion:no-preference){.bars div{transform-origin:bottom;animation:up .9s cubic-bezier(.2,.8,.2,1) both}@keyframes up{from{transform:scaleY(.05)}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e7d32"/><stop offset="1" stop-color="#0f3d1c"/></linearGradient>
+    <symbol id="logo" viewBox="15 15 78 78">
+      <rect x="0" y="0" width="108" height="108" fill="url(#lg)"/>
+      <g transform="translate(0 -1.33)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M61.78,36.22 A11,11 0 0 1 61.78,51.78 M46.22,36.22 A11,11 0 0 0 46.22,51.78" stroke-width="4"/>
+        <path d="M67.43,30.57 A19,19 0 0 1 67.43,57.43 M40.57,30.57 A19,19 0 0 0 40.57,57.43" stroke-width="4"/>
+        <circle cx="54" cy="44" r="4.5" fill="#ffc107" stroke="none"/>
+        <path d="M40,64 L40,80 M40,64 L44,64 A8,8 0 0 1 44,80 L40,80" stroke-width="4.2"/>
+        <path d="M58,64 L69,80 M69,64 L58,80" stroke-width="4.2"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<nav><div class="wrap">
+  <a class="brand" href="#inicio"><svg><use href="#logo"/></svg>DABplayDX</a>
+  <!--LANGS--><div class="lang"><a href="../index.html" lang="es">ES</a><a href="../en/index.html" lang="en">EN</a><a href="index.html" lang="fr" aria-current="page">FR</a><a href="../it/index.html" lang="it">IT</a><a href="../de/index.html" lang="de">DE</a></div><!--/LANGS-->
+  <div class="links"><a href="#necesitas">Ce qu’il vous faut</a><a href="#escuchar">Écouter</a><a href="#dx">DX</a><a href="#bitacora">Journal</a><a href="#transmisores">Émetteurs</a><a href="#mas">Plus</a><a href="#empezar">Démarrer</a><a href="#dudas">Questions</a></div>
+</div></nav>
+
+<header class="hero band" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1>La radio DAB+ sur votre Android, et tout ce qui vient de loin</h1>
+      <p class="lead">DABplayDX transforme votre téléphone ou votre tablette en récepteur DAB+ complet grâce à une clé USB. Pour écouter la radio numérique avec ses images et ses textes, et pour pratiquer le DX : balayer la bande, identifier chaque émetteur et garder la trace de tout ce que vous recevez.</p>
+      <div class="needs"><span>Android 8 ou plus récent</span><span>Récepteur DAB USB pour Android (pas de RTL-SDR)</span><span>Câble OTG</span><span>Antenne bande III</span></div>
+      <div class="cta"><a class="btn main" href="#empezar">Pour commencer</a><a class="btn alt" href="#necesitas">Ce qu’il vous faut</a></div>
+    </div>
+    <div class="phone" role="img" aria-label="Écran de DABplayDX avec les résultats d’un balayage">
+      <div class="scr">
+        <div class="sb"><span>21:04</span><span>93 %</span></div>
+        <div class="ah"><svg><use href="#logo"/></svg>DABplayDX</div>
+        <div class="st">Réception de <b>Métropolitain 1</b> 🇫🇷</div>
+        <div class="tabs"><span>Stations</span><span>Multiplex</span><span>Multimédia</span><b>DX</b></div>
+        <div class="seg"><b>Capter</b><span>Journal (18)</span><span>Social</span></div>
+        <div class="sum">4 multiplex · <i>1 nouveau</i> · max. 892 km</div>
+        <div id="rows"></div>
+      </div>
+    </div>
+  </div>
+  <div class="pano" aria-label="Panorama de la bande III VHF d’un balayage d’exemple">
+    <div class="bars" id="bars"><div class="floor" style="bottom:16%"></div></div>
+    <div class="labs" id="labs" aria-hidden="true"></div>
+    <div class="grp" id="grp" aria-hidden="true"></div>
+    <div class="cap"><span><i style="background:var(--g3)"></i>Décodé</span><span><i style="background:var(--amber)"></i>Signal DAB non décodé</span><span><i style="background:#56645b"></i>Pas de signal DAB</span><span>Ligne pointillée : bruit de fond</span></div>
+  </div>
+</header>
+
+<div class="facts" aria-label="Chiffres clés">
+  <div><b>38 canaux</b><span>de 5A à 13F, toute la bande III</span></div>
+  <div><b>174–240 MHz</b><span>parcourus à chaque balayage</span></div>
+  <div><b>CSV · PDF · KML</b><span>pour exporter le journal</span></div>
+  <div><b>200 sessions</b><span>de balayage gardées pour comparer</span></div>
+  <div><b>5 langues</b><span>espagnol, anglais, français, italien et allemand</span></div>
+</div>
+
+<section class="band" id="que-es"><div class="wrap intro">
+  <div>
+    <h2>Un récepteur DAB+ complet, pensé aussi pour les DXeurs</h2>
+  </div>
+  <div>
+    <p>Branchez le récepteur, lancez la première recherche et toutes les stations sont regroupées par multiplex, avec leurs logos, leurs textes et leurs diaporamas. Jusque-là, une bonne radio.</p>
+    <p>La différence, c’est tout le reste : DABplayDX mesure chaque canal de la bande III, lit les codes TII pour savoir de quel émetteur arrive chaque multiplex, à quelle distance et dans quelle direction, et note tout dans un journal avec carte, statistiques et export aux formats utilisés par la communauté DX.</p>
+    <p class="note">Les écrans et le panorama de cette page sont des exemples.</p>
+  </div>
+</div></section>
+
+<section class="band" id="necesitas"><div class="wrap sec">
+  <div class="txt">
+    <div class="kick">Ce qu’il vous faut</div>
+    <h2>Quatre choses, et la radio joue</h2>
+    <p>L’application n’utilise ni la radio FM du téléphone ni internet pour le son : tout passe par le récepteur USB, comme sur un tuner de salon.</p>
+    <p class="warn"><b>Ne fonctionne pas avec les RTL-SDR.</b> Les clés SDR (RTL2832U et similaires) ne sont pas compatibles : DABplayDX fonctionne uniquement avec des récepteurs DAB USB conçus pour Android, qui décodent eux-mêmes le signal.</p>
+  </div>
+  <div class="kit">
+    <div class="f"><h3>Android 8 ou plus récent</h3><p>Téléphone ou tablette avec USB OTG, c’est-à-dire capable d’alimenter un périphérique USB. Sur tablette, l’interface s’agrandit toute seule.</p></div>
+    <div class="f"><h3>Récepteur DAB USB</h3><p>Clés avec ces identifiants USB : <code>16C0:05DC</code> (celles à puce RaonTech), <code>1D19:110D</code>, <code>0FD9:004C</code> et <code>0416:B003</code>. Si vous en branchez une autre, l’application indique qu’elle n’est pas compatible. Les RTL-SDR ne fonctionnent pas.</p></div>
+    <div class="f"><h3>Câble OTG</h3><p>De la prise de la clé au port USB‑C ou micro‑USB de l’appareil. Pour les longues sessions, mieux vaut un câble avec prise de charge.</p></div>
+    <div class="f"><h3>Antenne bande III</h3><p>Une antenne intérieure suffit pour les stations locales. Pour le DX, une antenne extérieure orientable : l’application a un écran pour la pointer.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="escuchar"><div class="wrap sec">
+  <div class="txt">
+    <div class="kick">Écouter</div>
+    <h2>La radio numérique, avec tout ce qu’elle diffuse</h2>
+    <p>Chaque station arrive avec son logo, le texte qu’elle envoie et les images de son diaporama. Les favorites sont à un geste en haut de l’écran, et la radio s’allume et s’arrête sans ouvrir l’application.</p>
+  </div>
+  <div class="feat">
+    <div class="f"><h3>Lecteur et Fiche</h3><p>Diapositives, texte en direct et une Fiche avec les données techniques : format, débit, signal, émetteurs, analyse audio. À partager en image ou en PDF.</p></div>
+    <div class="f"><h3>Sans ouvrir l’application</h3><p>Une vignette des réglages rapides d’Android et un widget lancent la dernière station ou l’arrêtent. Dans le volet de notifications, sur l’écran de verrouillage et dans la voiture, le texte long défile par morceaux pour être lu en entier.</p></div>
+    <div class="f"><h3>Multimédia</h3><p>Les diapositives reçues sont conservées d’une session à l’autre et s’agrandissent en plein écran. Et sous chaque station, ce que diffusent les autres en ce moment.</p></div>
+    <div class="f"><h3>Favorites et nouveautés</h3><p>Favorites numérotées et réorganisables dans une bande que l’on peut masquer, et une vue de ce qui a changé depuis la dernière recherche : stations nouvelles, renommées ou qui cessent d’émettre.</p></div>
+    <div class="f"><h3>Enregistrer et garder les titres</h3><p>Enregistrez le son tel qu’il arrive (MP2 ou AAC) et gardez l’historique de ce qui passe, avec titre et artiste quand la station utilise DL+.</p></div>
+    <div class="f"><h3>À votre goût</h3><p>Égaliseur par station, minuterie d’arrêt, annonces trafic et infos, et reprise de la dernière station au branchement du récepteur.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="multiplex"><div class="wrap sec">
+  <div class="txt">
+    <div class="kick">Multiplex</div>
+    <h2>Ouvrez n’importe quel canal et regardez dedans</h2>
+    <p>Réglez un canal et l’application dit aussitôt s’il y a du signal, s’il est faible ou s’il n’y a rien. Une fois lu, elle montre tout son contenu.</p>
+  </div>
+  <div class="feat">
+    <div class="f"><h3>Contenu et occupation</h3><p>Stations avec débit et format, services de données, sous-canaux avec leur protection et unités de capacité utilisées et libres.</p></div>
+    <div class="f"><h3>Changements et logos SPI</h3><p>Ce qui change d’une lecture à l’autre, et le téléchargement par voie hertzienne des logos et données que publie le multiplex.</p></div>
+  </div>
+</div></section>
+
+<section class="band dark" id="dx"><div class="wrap sec" style="border:0">
+  <div class="txt">
+    <div class="kick">DX › Capter</div>
+    <h2>Balayez la bande et voyez ce qui rentre</h2>
+    <p>Le balayage parcourt les canaux choisis, mesure chacun et note les multiplex qu’il lit. Depuis chaque lieu, l’application apprend ce qui est habituel, et le nouveau ou le rare ressort dès qu’il apparaît.</p>
+  </div>
+  <div class="feat">
+    <div class="f"><h3>Balayage continu ou programmé</h3><p>Un tour, l’un après l’autre jusqu’à ce que vous l’arrêtiez, ou aux heures choisies sans interrompre l’écoute. Sur chaque canal, il attend plus ou moins selon ce qu’il a donné auparavant depuis votre zone.</p></div>
+    <div class="f"><h3>Balayage manuel</h3><p>Passez d’un canal à l’autre avec deux flèches et voyez aussitôt le niveau, le SNR seconde par seconde et le nom du multiplex, avec les derniers identifiés sur chaque canal.</p></div>
+    <div class="f"><h3>Surveiller un canal</h3><p>Le récepteur reste sur un canal et note chaque minute la synchronisation, le niveau et le SNR, avec un rapport graphique à la fin.</p></div>
+    <div class="f"><h3>Habituel, occasionnel ou rare</h3><p>Après quelques balayages depuis le même lieu, chaque multiplex est classé selon ce qui rentre d’habitude. Le rare, c’est souvent de la propagation.</p></div>
+    <div class="f"><h3>Orienter l’antenne</h3><p>Le SNR et le niveau en grand, le maximum atteint et un bip qui monte avec le signal, pour tourner l’antenne sans regarder le téléphone.</p></div>
+    <div class="f"><h3>Prévision, carte et objectifs</h3><p>Prévision troposphérique heure par heure avec alerte quand un indice élevé est attendu, carte des émetteurs d’Europe et les multiplex que vous n’avez pas encore reçus, du plus proche au plus lointain.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="bitacora"><div class="wrap sec">
+  <div class="txt">
+    <div class="kick">DX › Journal</div>
+    <h2>Tout ce qui est reçu, noté tout seul</h2>
+    <p>Chaque multiplex qui rentre, par balayage, recherche, surveillance ou en le réglant, est noté avec son signal, ses émetteurs, la date et le lieu depuis lequel vous l’avez reçu.</p>
+    <div class="fig" id="rose" aria-label="Rose des directions d’exemple avec les directions des captures"><svg id="roseSvg"></svg></div>
+    <p class="note">Rose des directions du Bilan : d’où arrivent les captures.</p>
+  </div>
+  <div class="feat">
+    <div class="f"><h3>Par jour, avec records</h3><p>Un multiplex par ligne, regroupés par jour avec la distance maximale de chacun, podium des plus lointains et records par pays.</p></div>
+    <div class="f"><h3>Filtres et lieux</h3><p>Dernières heures, dates, lieux de réception et pays du multiplex, combinables entre eux.</p></div>
+    <div class="f"><h3>Carte et bilan</h3><p>Les captures sur la carte avec une ligne jusqu’à chaque émetteur, et un bilan avec pays, meilleur jour, heures et rose des directions.</p></div>
+    <div class="f"><h3>Sessions</h3><p>Chaque balayage est conservé pour le comparer à un autre ou voir dans combien apparaît chaque TII.</p></div>
+    <div class="f"><h3>Exporter</h3><p>Tableau CSV au format standard de la communauté DX, PDF avec carte et tableau, et KML pour Google Earth.</p></div>
+    <div class="f"><h3>Historique de chaque multiplex</h3><p>Première et dernière fois, meilleur signal, évolution, périodes de réception avec notes et tous ses émetteurs.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="transmisores"><div class="wrap sec">
+  <div class="txt">
+    <div class="kick">Émetteurs</div>
+    <h2>Sachez d’où vient chaque signal</h2>
+    <p>Chaque émetteur DAB envoie un code TII. Grâce aux listes d’émetteurs, l’application place chaque multiplex sur la carte avec sa distance et sa direction, et retient d’où vous l’avez reçu pour que les distances restent justes même si vous changez de lieu.</p>
+  </div>
+  <div class="feat">
+    <div class="f"><h3>Présence de chaque TII</h3><p>Quand plusieurs émetteurs arrivent à la fois, une pastille indique dans quelle part des lectures apparaît chacun ; en bougeant l’antenne, on voit comment ça change.</p></div>
+    <div class="f"><h3>Listes publiques et liste personnelle</h3><p>La liste publique est fournie avec l’application et se met à jour ; en plus, votre propre liste d’émetteurs, modifiable et importable en CSV.</p></div>
+    <div class="f"><h3>TII douteux</h3><p>Ceux dus aux interférences sont exclus, et les sessions montrent dans combien de balayages apparaît chacun.</p></div>
+    <div class="f"><h3>Alertes</h3><p>Alerte DX à la réception d’un multiplex jamais capté, d’un multiplex qui revient ou d’une ouverture en cours, avec son et une vibration différente pour chaque cas, aussi par Telegram.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="mas"><div class="wrap sec">
+  <div class="txt">
+    <div class="kick">Et aussi</div>
+    <h2>Depuis le canapé, de nuit et à votre façon</h2>
+  </div>
+  <div class="feat">
+    <div class="f"><h3>Accès web</h3><p>Pilotez l’application depuis le navigateur d’un ordinateur, d’une tablette ou d’un téléviseur du même Wi‑Fi : lecteur, balayage, journal, Fiche et carte.</p></div>
+    <div class="f"><h3>Apparence</h3><p>Thème clair, sombre ou « Nuit rouge » pour préserver la vision nocturne, six couleurs d’accentuation et taille de l’interface au choix ; sur tablette, plus grande par défaut.</p></div>
+    <div class="f"><h3>Kilomètres ou miles</h3><p>Toutes les distances dans l’unité de votre choix, celle de votre pays par défaut : journal, cartes, records, PDF et KML.</p></div>
+    <div class="f"><h3>Cinq langues</h3><p>Espagnol, anglais, français, italien et allemand, avec les dates à la manière de chacun, un guide d’utilisation complet avec recherche et une présentation au premier lancement.</p></div>
+    <div class="f"><h3>Sauvegardes</h3><p>Stations, logos, journal, sessions et lieux dans une sauvegarde à restaurer sur un autre appareil, avec sauvegarde automatique hebdomadaire.</p></div>
+    <div class="f"><h3>Vos données restent sur votre appareil</h3><p>Position, journal et réglages ne sont enregistrés que sur l’appareil. La politique de confidentialité de l’application explique à quels services elle se connecte et pourquoi.</p></div>
+    <div class="f"><h3>De l’aide à portée de main</h3><p>Guide d’utilisation avec recherche, « Aide et contact » avec e-mail, groupe Telegram et « Signaler un bug », qui joint le journal de l’application.</p></div>
+    <div class="f"><h3>Écran allumé</h3><p>Application ouverte, seulement pendant les balayages et surveillances, ou selon le système ; toujours pour orienter l’antenne.</p></div>
+  </div>
+</div>
+<div class="wrap soon" style="margin-top:28px"><b>Social, bientôt</b><p>Un espace pour partager avec d’autres passionnés les multiplex que vous captez et voir ce qu’ils reçoivent.</p></div>
+</section>
+
+<section class="band" id="empezar" style="border-top:1px solid var(--line)"><div class="wrap intro">
+  <div>
+    <h2>Pour commencer</h2>
+    <p class="note" style="font-size:15px;margin-top:14px">Il vous faut un récepteur DAB USB compatible, un câble OTG et une antenne pour la bande III VHF (174 à 240 MHz).</p>
+  </div>
+  <div class="steps">
+    <div><h3>Branchez le récepteur</h3><p>Branchez la clé avec le câble OTG et acceptez l’autorisation USB. La ligne d’état indiquera « prêt ».</p></div>
+    <div><h3>Lancez la première recherche</h3><p>Dans Stations, touchez « Recherche » : en 3 minutes environ, elle parcourt la bande et enregistre toutes les stations par multiplex.</p></div>
+    <div><h3>Indiquez votre position</h3><p>La présentation au premier lancement vous la demande (ou plus tard, dans Réglages › Ma position). Avec elle, l’application calcule distances et directions, décide de ce qui est du DX et vous propose des objectifs.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="glosario" style="border-top:1px solid var(--line)"><div class="wrap">
+  <h2>Les mots que vous verrez dans l’application</h2>
+  <dl class="gl" style="margin-top:24px">
+    <div><dt>Multiplex</dt><dd>Un ensemble de stations diffusées ensemble sur une même fréquence. Il est identifié par son EId.</dd></div>
+    <div><dt>Canal</dt><dd>Chaque fréquence de la bande III, de 5A à 13F. Un canal porte un multiplex.</dd></div>
+    <div><dt>TII</dt><dd>Le code émis par chaque émetteur. Il permet de savoir d’où vient le signal.</dd></div>
+    <div><dt>SNR</dt><dd>Le rapport signal/bruit en dB : il indique la qualité réelle. Plus il est élevé, mieux c’est.</dd></div>
+    <div><dt>CER</dt><dd>Les erreurs dans le signal. Plus il est bas, mieux c’est.</dd></div>
+    <div><dt>dBm et niveau</dt><dd>Le niveau d’entrée, bruit compris, et la couverture de 0 à 5 barres.</dd></div>
+    <div><dt>DLS et DL+</dt><dd>Le texte qu’envoie la station ; avec DL+, séparé en titre et artiste.</dd></div>
+    <div><dt>SPI</dt><dd>Logos et données des stations que le multiplex diffuse par voie hertzienne.</dd></div>
+    <div><dt>Tropo</dt><dd>La propagation troposphérique : quand la météo laisse arriver des signaux de centaines de kilomètres.</dd></div>
+  </dl>
+</div></section>
+
+<section class="band" id="dudas" style="border-top:1px solid var(--line)"><div class="wrap intro">
+  <div>
+    <h2>Questions fréquentes</h2>
+    <p class="note" style="font-size:15px;margin-top:14px">Elles sont toutes dans le Guide d’utilisation de l’application, plus en détail. Si vous ne trouvez pas la réponse, écrivez à <b>dabplaydx@gmail.com</b>.</p>
+  </div>
+  <div class="faq">
+    <details><summary>Une clé RTL-SDR fonctionne-t-elle ?</summary><p>Non. DABplayDX ne fonctionne qu’avec des récepteurs DAB USB pour Android (ceux de la section « Ce qu’il vous faut »). Les RTL-SDR et autres récepteurs SDR ne sont pas compatibles.</p></details>
+    <details><summary>Le récepteur n’apparaît pas</summary><p>Vérifiez le câble OTG et acceptez l’autorisation USB demandée par Android. Si la ligne d’état indique « erreur », débranchez la clé et rebranchez-la.</p></details>
+    <details><summary>Ça s’arrête en arrière-plan ou écran éteint</summary><p>Certains fabricants ferment les applications pour économiser la batterie. Dans les réglages du système, retirez DABplayDX de l’optimisation de la batterie et autorisez-la en arrière-plan.</p></details>
+    <details><summary>Il y a du signal mais le multiplex n’est pas lu</summary><p>De l’énergie DAB arrive, mais pas assez pour décoder. Orientez l’antenne depuis DX › Capter › Antenne ou attendez que la propagation s’améliore.</p></details>
+    <details><summary>Un multiplex local apparaît comme capture</summary><p>Le journal note tout ce qui est reçu, le local compris. Avec « Exclure » dans le Journal, le balayage cesse de le noter, et en le marquant comme local dans Stations, il ne compte plus comme DX.</p></details>
+    <details><summary>Un TII vu une seule fois est-il réel ?</summary><p>Ce peut être de la propagation ou une interférence. Cochez plusieurs balayages dans Sessions et regardez dans combien il apparaît : s’il se répète, il est presque sûrement réel.</p></details>
+    <details><summary>Comment tout transférer sur un autre appareil ?</summary><p>Réglages › Partager une sauvegarde puis, sur l’autre, Réglages › Restaurer une sauvegarde. Les enregistrements se transfèrent à part depuis Multimédia › Enregistrements › Exporter.</p></details>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <a class="brand" href="#inicio" style="color:#fff"><svg><use href="#logo"/></svg>DABplayDX</a>
+  <span>Radio DAB+ et DX pour Android · Fabriqué en Espagne</span>
+  <a href="mailto:dabplaydx@gmail.com">dabplaydx@gmail.com</a>
+</div></footer>
+
+<script>
+{
+const rows=[
+  {t:"21:04",b:"10B",n:"Métropolitain 1",f:"🇫🇷",s:13,lv:1,cer:770,snr:"7,9",km:892,c:"France",tii:"2119",nu:true},
+  {t:"21:03",b:"10D",n:"BAYONNE 10D",f:"🇫🇷",s:13,lv:4,cer:350,snr:"10,7",km:31,c:"France",tii:"0210"},
+  {t:"21:03",b:"8B",n:"BAYONNE 8B",f:"🇫🇷",s:12,lv:5,cer:190,snr:"11,4",km:51,c:"France",tii:"0410, 0401"},
+  {t:"21:02",b:"7D",n:"spaindab.com SSE",f:"🇪🇸",s:22,lv:5,cer:0,snr:"22,9",km:9,c:"Espagne",tii:"2001"}
+];
+const lc=v=>v>=4?"cg":v>=2?"ca":"cr", cc=v=>v<300?"cg":v<=800?"ca":"cr", sc=v=>parseFloat(v)>=15?"cg":parseFloat(v)>=9?"ca":"cr";
+document.getElementById("rows").innerHTML=rows.map(r=>`<div class="row" style="${r.nu?"":"opacity:.62"}"><div class="bar" style="background:${r.nu?"var(--g3)":"transparent"}"></div><div>
+<div class="chips"><span class="c cb">${r.b}</span><span class="c cm">${r.n}</span>${r.f}<span class="c cs">${r.s} stations</span>${r.nu?'<span class="c cn">NOUVEAU</span>':""}</div>
+<div class="chips" style="margin-top:4px">${r.t} <span class="c ${lc(r.lv)}">niveau ${r.lv}/5</span><span class="c ${cc(r.cer)}">CER ${r.cer}</span><span class="c ${sc(r.snr)}">SNR ${r.snr}</span></div>
+<div class="meta">${r.c} · ${r.km} km · TII ${r.tii}</div></div></div>`).join("");
+
+const blocks=[];for(let n=5;n<=13;n++)for(const l of n===13?"ABCDEF":"ABCD")blocks.push(n+l);
+const dec={"5B":62,"5C":66,"7D":88,"8B":64,"10B":30,"10D":56,"12A":22},amb={"6C":20,"11C":17,"9A":15};
+let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+const bars=document.getElementById("bars");
+bars.insertAdjacentHTML("beforeend",blocks.map((b,i)=>{const h=dec[b]??amb[b]??(6+rnd()*9);const col=dec[b]?(dec[b]>50?"var(--g3)":"#7cb342"):amb[b]?"var(--amber)":"#56645b";return `<div title="${b}" style="height:${h}%;background:${col};animation-delay:${i*18}ms"></div>`}).join(""));
+// Letras de cada bloque en una fila y, debajo, el número del canal abarcando sus bloques (5 a 12: A–D; 13: A–F)
+document.getElementById("labs").innerHTML=blocks.map(b=>`<span>${b.slice(-1)}</span>`).join("");
+let g="";for(let n=5;n<=13;n++)g+=`<span style="grid-column:span ${n===13?6:4}">${n}</span>`;
+document.getElementById("grp").innerHTML=g;
+
+const svg=document.getElementById("roseSvg");
+const dirs=[3,5,9,14,6,2,1,1,0,0,1,2,4,7,12,8];
+const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;const cx=W/2,cy=H/2+4,R=Math.min(W,H)/2-34,mx=Math.max(...dirs);let o="";
+  for(const k of[.33,.66,1])o+=`<circle cx="${cx}" cy="${cy}" r="${R*k}" fill="none" stroke="var(--line)"/>`;
+  dirs.forEach((v,i)=>{const a0=(i*22.5-11.25-90)*Math.PI/180,a1=(i*22.5+11.25-90)*Math.PI/180,r=R*v/mx;if(!v)return;
+    o+=`<path d="M${cx},${cy} L${cx+r*Math.cos(a0)},${cy+r*Math.sin(a0)} A${r},${r} 0 0 1 ${cx+r*Math.cos(a1)},${cy+r*Math.sin(a1)} Z" fill="${v===mx?"var(--g3)":"color-mix(in srgb,var(--g3) 45%,transparent)"}"/>`});
+  [["N",0],["E",90],["S",180],["O",270]].forEach(([t,a])=>{const r=R+16,x=cx+r*Math.cos((a-90)*Math.PI/180),y=cy+r*Math.sin((a-90)*Math.PI/180);o+=`<text x="${x}" y="${y+4}" text-anchor="middle">${t}</text>`});
+  svg.innerHTML=o};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+}
+</script>
+</body>
+</html>
