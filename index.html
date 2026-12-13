@@ -50,7 +50,9 @@ nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .btn.main{background:var(--gold);color:#1d1600}
 .btn.alt{border:1.5px solid rgba(255,255,255,.55);color:#fff}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.phone{justify-self:center;width:min(330px,100%);background:#0b0f0c;border-radius:38px;padding:12px;box-shadow:0 0 0 2px #2c3a31,0 30px 60px -20px rgba(0,0,0,.6);margin-bottom:-120px;position:relative;z-index:2}
+.phw{justify-self:center;width:min(330px,100%);margin-bottom:-120px;position:relative;z-index:2}
+.phn{text-align:center;font-size:12px;color:#a9c2b0;margin-top:8px}
+.phone{background:#0b0f0c;border-radius:38px;padding:12px;box-shadow:0 0 0 2px #2c3a31,0 30px 60px -20px rgba(0,0,0,.6)}
 .scr{background:#121613;border-radius:28px;overflow:hidden;color:#e7ece8;font-size:12px;padding:14px 12px 16px}
 .sb{display:flex;justify-content:space-between;font-size:11px;opacity:.8;padding:0 6px 8px}
 .ah{display:flex;align-items:center;gap:8px;font:800 17px Archivo,sans-serif}
@@ -68,7 +70,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .c{padding:1px 4px;border-radius:3px;white-space:nowrap}
 .cb{background:#3a3a3a}.cm{background:#0e4a53;color:#9fe3ee;font-weight:700}.cs{background:#14335a;color:#a9c8f0}.cg{background:#1f4a22;color:#a5dca8}.ca{background:#5a4510;color:#fcd98a}.cr{background:#5a1a18;color:#f3a6a3}.cn{background:#245c28;color:#c9f5cb;font-weight:700}
 .meta{color:#8d978f;font-size:10.5px;margin-top:3px}
-.pano{position:relative;z-index:1;background:#0a2614;padding:150px max(5vw,16px) 22px;margin-inline:calc(-1*max(5vw,16px))}
+.pano{position:relative;z-index:1;background:#0a2614;padding:170px max(5vw,16px) 22px;margin-inline:calc(-1*max(5vw,16px))}
 .bars{display:grid;grid-template-columns:repeat(38,minmax(0,1fr));gap:3px;align-items:end;height:150px;max-width:1240px;margin:0 auto;position:relative}
 .bars div{border-radius:2px 2px 0 0}
 .floor{position:absolute;left:0;right:0;border-top:1.5px dashed rgba(255,255,255,.35)}
@@ -113,8 +115,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
 .faq summary{cursor:pointer;font-weight:600;padding:14px 0;min-height:44px;list-style-position:outside}
 .faq summary:focus-visible{outline:2px solid var(--g3);outline-offset:4px;border-radius:4px}
 .faq p{color:var(--soft);padding-bottom:16px;font-size:15px}
-@media(max-width:900px){.hero .wrap,.intro,.sec{grid-template-columns:minmax(0,1fr)}.phone{margin-bottom:-110px}.labs{display:none}}
-@media(max-width:600px){.feat,.kit{grid-template-columns:minmax(0,1fr)}.lang{order:0;margin-left:auto}.links{order:4;margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;font-size:14px}.links a{flex:none}.bars{height:110px;gap:2px}.grp{gap:2px;font-size:12px}.pano{padding-top:130px}}
+@media(max-width:900px){.hero .wrap,.intro,.sec{grid-template-columns:minmax(0,1fr)}.phw{margin-bottom:-110px}.labs{display:none}}
+@media(max-width:600px){.feat,.kit{grid-template-columns:minmax(0,1fr)}.lang{order:0;margin-left:auto}.links{order:4;margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;font-size:14px}.links a{flex:none}.bars{height:110px;gap:2px}.grp{gap:2px;font-size:12px}.pano{padding-top:150px}}
 @media(prefers-reduced-motion:no-preference){.bars div{transform-origin:bottom;animation:up .9s cubic-bezier(.2,.8,.2,1) both}@keyframes up{from{transform:scaleY(.05)}}}
 </style>
 </head>
@@ -149,7 +151,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
       <div class="needs"><span>Android 8 o posterior</span><span>Receptor DAB USB para Android (no RTL-SDR)</span><span>Cable OTG</span><span>Antena de banda III</span></div>
       <div class="cta"><a class="btn main" href="#probar">Quiero probarla</a><a class="btn alt" href="#necesitas">Qué necesitas</a></div>
     </div>
-    <div class="phone" role="img" aria-label="Pantalla de DABplayDX con los resultados de un barrido">
+    <div class="phw"><div class="phone" role="img" aria-label="Pantalla de DABplayDX con los resultados de un barrido">
       <div class="scr">
         <div class="sb"><span>21:04</span><span>93 %</span></div>
         <div class="ah"><svg><use href="#logo"/></svg>DABplayDX</div>
@@ -160,6 +162,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
         <div id="rows"></div>
       </div>
     </div>
+    <p class="phn">Imagen orientativa</p></div>
   </div>
   <div class="pano" aria-label="Panorama de la banda III de VHF de un barrido de ejemplo">
     <div class="bars" id="bars"><div class="floor" style="bottom:16%"></div></div>
@@ -264,7 +267,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
 <footer class="band"><div class="wrap">
   <a class="brand" href="#inicio" style="color:#fff"><svg><use href="#logo"/></svg>DABplayDX</a>
   <span>Radio DAB+ y DX para Android · Hecho en España</span>
-  <span>Pantallas de ejemplo</span>
   <a href="mailto:dabplaydx@gmail.com">dabplaydx@gmail.com</a>
 </div></footer>
 
