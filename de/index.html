@@ -97,9 +97,6 @@ nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .dark .kick{color:var(--gold)}
 .dark .txt>p,.dark .f p{color:#cfe3d3}
 .dark .f{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
-.soon{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-top:8px}
-.soon b{font-family:Archivo,sans-serif;font-size:20px}
-.soon p{color:var(--soft);flex:1 1 280px}
 footer{background:var(--g1);color:#cfe3d3;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
 .note{font-size:13px;color:var(--soft);margin-top:10px}
@@ -111,17 +108,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
 .kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .kit .f h3{display:flex;gap:10px;align-items:baseline}
 .kit code{font:13px ui-monospace,Consolas,monospace;background:color-mix(in srgb,var(--g3) 14%,transparent);padding:1px 5px;border-radius:4px;white-space:nowrap}
-.gl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px;margin:0}
-.gl div{border-top:1px solid var(--line);padding-top:12px}
-.gl dt{font-weight:600}.gl dd{margin:4px 0 0;color:var(--soft);font-size:15px}
 .faq{display:grid;gap:10px}
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 18px}
 .faq summary{cursor:pointer;font-weight:600;padding:14px 0;min-height:44px;list-style-position:outside}
 .faq summary:focus-visible{outline:2px solid var(--g3);outline-offset:4px;border-radius:4px}
 .faq p{color:var(--soft);padding-bottom:16px;font-size:15px}
-@media(max-width:900px){.gl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.hero .wrap,.intro,.sec{grid-template-columns:minmax(0,1fr)}.phone{margin-bottom:-110px}.labs{display:none}}
-@media(max-width:600px){.feat,.kit,.gl{grid-template-columns:minmax(0,1fr)}.lang{order:0;margin-left:auto}.links{order:4;margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;font-size:14px}.links a{flex:none}.bars{height:110px;gap:2px}.grp{gap:2px;font-size:12px}.pano{padding-top:130px}}
+@media(max-width:600px){.feat,.kit{grid-template-columns:minmax(0,1fr)}.lang{order:0;margin-left:auto}.links{order:4;margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;font-size:14px}.links a{flex:none}.bars{height:110px;gap:2px}.grp{gap:2px;font-size:12px}.pano{padding-top:130px}}
 @media(prefers-reduced-motion:no-preference){.bars div{transform-origin:bottom;animation:up .9s cubic-bezier(.2,.8,.2,1) both}@keyframes up{from{transform:scaleY(.05)}}}
 </style>
 </head>
@@ -145,16 +138,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
 <nav><div class="wrap">
   <a class="brand" href="#inicio"><svg><use href="#logo"/></svg>DABplayDX</a>
   <!--LANGS--><div class="lang"><a href="../index.html" lang="es">ES</a><a href="../en/index.html" lang="en">EN</a><a href="../fr/index.html" lang="fr">FR</a><a href="../it/index.html" lang="it">IT</a><a href="index.html" lang="de" aria-current="page">DE</a></div><!--/LANGS-->
-  <div class="links"><a href="#necesitas">Was du brauchst</a><a href="#escuchar">Hören</a><a href="#dx">DX</a><a href="#bitacora">Logbuch</a><a href="#transmisores">Senderstandorte</a><a href="#mas">Mehr</a><a href="#empezar">Loslegen</a><a href="#dudas">Fragen</a></div>
+  <div class="links"><a href="#necesitas">Was du brauchst</a><a href="#escuchar">Hören</a><a href="#dx">DX</a><a href="#bitacora">Logbuch</a><a href="#probar">Ausprobieren</a><a href="#dudas">Fragen</a></div>
 </div></nav>
 
 <header class="hero band" id="inicio">
   <div class="wrap">
     <div>
       <h1>DAB+-Radio auf deinem Android – und alles, was von weit her kommt</h1>
-      <p class="lead">DABplayDX macht dein Smartphone oder Tablet mit einem USB-Stick zum vollwertigen DAB+-Empfänger. Zum Hören von Digitalradio mit Bildern und Texten – und für DX: das Band absuchen, jeden Senderstandort bestimmen und festhalten, was du empfängst.</p>
+      <p class="lead">Mit einem USB-Stick wird dein Smartphone oder Tablet zum DAB+-Empfänger. Zum Hören von Digitalradio mit allem, was es sendet – und zur Jagd auf Signale von weit her.</p>
       <div class="needs"><span>Android 8 oder neuer</span><span>USB-DAB-Empfänger für Android (kein RTL-SDR)</span><span>OTG-Kabel</span><span>Band-III-Antenne</span></div>
-      <div class="cta"><a class="btn main" href="#empezar">So geht’s los</a><a class="btn alt" href="#necesitas">Was du brauchst</a></div>
+      <div class="cta"><a class="btn main" href="#probar">Ich will sie testen</a><a class="btn alt" href="#necesitas">Was du brauchst</a></div>
     </div>
     <div class="phone" role="img" aria-label="DABplayDX-Bildschirm mit den Ergebnissen eines Scans">
       <div class="scr">
@@ -177,36 +170,23 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
 </header>
 
 <div class="facts" aria-label="Eckdaten">
-  <div><b>38 Kanäle</b><span>von 5A bis 13F, das ganze Band III</span></div>
-  <div><b>174–240 MHz</b><span>deckt jeder Scan ab</span></div>
-  <div><b>CSV · PDF · KML</b><span>für den Export des Logbuchs</span></div>
-  <div><b>200 Sitzungen</b><span>Scans gespeichert zum Vergleichen</span></div>
-  <div><b>5 Sprachen</b><span>Spanisch, Englisch, Französisch, Italienisch und Deutsch</span></div>
+  <div><b>38 Kanäle</b><span>das ganze Band III, von 174 bis 240 MHz</span></div>
+  <div><b>TII</b><span>jedes Ensemble auf der Karte, mit Entfernung und Richtung</span></div>
+  <div><b>CSV · PDF · KML</b><span>dein Logbuch in den Formaten der DX-Szene</span></div>
 </div>
 
-<section class="band" id="que-es"><div class="wrap intro">
-  <div>
-    <h2>Ein vollwertiger DAB+-Empfänger, auch für DXer gemacht</h2>
-  </div>
-  <div>
-    <p>Empfänger anschließen, ersten Suchlauf starten – und alle Sender sind nach Ensemble sortiert, mit Logos, Texten und Slideshows. So weit ein gutes Radio.</p>
-    <p>Der Unterschied liegt im Rest: DABplayDX misst jeden Kanal im Band III, liest die TII-Codes, um zu erkennen, von welchem Senderstandort ein Ensemble kommt, wie weit entfernt und aus welcher Richtung, und hält alles in einem Logbuch fest – mit Karte, Statistiken und Export in den Formaten der DX-Szene.</p>
-    <p class="note">Die Bildschirme und das Panorama auf dieser Seite sind Beispiele.</p>
-  </div>
-</div></section>
-
-<section class="band" id="necesitas"><div class="wrap sec">
+<section class="band" id="necesitas"><div class="wrap sec" style="border:0">
   <div class="txt">
     <div class="kick">Was du brauchst</div>
     <h2>Vier Dinge, und das Radio spielt</h2>
-    <p>Die App nutzt für den Ton weder das UKW-Radio des Smartphones noch das Internet: Alles kommt über den USB-Empfänger, wie bei einem Tuner.</p>
+    <p>Der Ton kommt weder aus dem Internet noch vom UKW-Radio des Smartphones: Alles läuft über den USB-Empfänger, wie bei einem Tuner.</p>
     <p class="warn"><b>Funktioniert nicht mit RTL-SDR.</b> SDR-Sticks (RTL2832U und ähnliche) werden nicht unterstützt: DABplayDX funktioniert nur mit USB-DAB-Empfängern für Android, die das Signal selbst dekodieren.</p>
   </div>
   <div class="kit">
-    <div class="f"><h3>Android 8 oder neuer</h3><p>Smartphone oder Tablet mit USB-OTG, also in der Lage, ein USB-Gerät mit Strom zu versorgen. Auf Tablets wird die Oberfläche automatisch größer.</p></div>
-    <div class="f"><h3>USB-DAB-Empfänger</h3><p>Sticks mit diesen USB-IDs: <code>16C0:05DC</code> (die mit RaonTech-Chip), <code>1D19:110D</code>, <code>0FD9:004C</code> und <code>0416:B003</code>. Bei einem anderen meldet die App, dass er nicht unterstützt wird. RTL-SDR-Sticks funktionieren nicht.</p></div>
-    <div class="f"><h3>OTG-Kabel</h3><p>Vom Stecker des Sticks zum USB‑C- oder Micro‑USB-Anschluss des Geräts. Für lange Sitzungen besser eines mit Ladeanschluss.</p></div>
-    <div class="f"><h3>Band-III-Antenne</h3><p>Für Ortssender reicht eine Zimmerantenne. Für DX eine drehbare Außenantenne: Die App hat einen Bildschirm zum Ausrichten.</p></div>
+    <div class="f"><h3>Android 8 oder neuer</h3><p>Smartphone oder Tablet mit USB-OTG, also in der Lage, ein USB-Gerät mit Strom zu versorgen.</p></div>
+    <div class="f"><h3>USB-DAB-Empfänger</h3><p>Unterstützt: <code>16C0:05DC</code> (RaonTech-Chip), <code>1D19:110D</code>, <code>0FD9:004C</code> und <code>0416:B003</code>.</p></div>
+    <div class="f"><h3>OTG-Kabel</h3><p>Vom Stick zum USB‑C- oder Micro‑USB-Anschluss des Geräts.</p></div>
+    <div class="f"><h3>Band-III-Antenne</h3><p>Zum Hören reicht eine Zimmerantenne. Für DX besser eine drehbare Außenantenne.</p></div>
   </div>
 </div></section>
 
@@ -214,143 +194,77 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
   <div class="txt">
     <div class="kick">Hören</div>
     <h2>Digitalradio mit allem, was es sendet</h2>
-    <p>Jeder Sender kommt mit Logo, Begleittext und den Bildern seiner Slideshow. Favoriten sind oben mit einem Tipp erreichbar, und das Radio lässt sich ein- und ausschalten, ohne die App zu öffnen.</p>
+    <p>Jeder Sender kommt mit Logo, Text und Bildern. Deine Favoriten immer griffbereit.</p>
   </div>
   <div class="feat">
-    <div class="f"><h3>Player und Details</h3><p>Slideshow, Live-Text und ein Detailblatt mit den technischen Daten: Format, Bitrate, Signal, Senderstandorte, Audioanalyse. Als Bild oder PDF teilbar.</p></div>
-    <div class="f"><h3>Ohne die App zu öffnen</h3><p>Eine Kachel in den Schnelleinstellungen und ein Widget starten den letzten Sender oder stoppen ihn. In der Benachrichtigungsleiste, auf dem Sperrbildschirm und im Auto läuft langer Text in Stücken durch, damit man ihn ganz lesen kann.</p></div>
-    <div class="f"><h3>Multimedia</h3><p>Empfangene Bilder bleiben zwischen den Sitzungen erhalten und lassen sich im Vollbild vergrößern. Und unter jedem Sender steht, was gerade auf den anderen läuft.</p></div>
-    <div class="f"><h3>Favoriten und Neues</h3><p>Nummerierte, sortierbare Favoriten in einem ausblendbaren Streifen und eine Ansicht, was sich seit dem letzten Suchlauf geändert hat: neue, umbenannte oder verstummte Sender.</p></div>
-    <div class="f"><h3>Aufnehmen und Titel speichern</h3><p>Nimm den Ton so auf, wie er ankommt (MP2 oder AAC), und behalte den Verlauf, was lief – mit Titel und Interpret, wenn der Sender DL+ nutzt.</p></div>
-    <div class="f"><h3>Nach deinem Geschmack</h3><p>Equalizer pro Sender, Sleep-Timer, Verkehrs- und Nachrichtendurchsagen und Fortsetzen des letzten Senders beim Anschließen des Empfängers.</p></div>
-  </div>
-</div></section>
-
-<section class="band" id="multiplex"><div class="wrap sec">
-  <div class="txt">
-    <div class="kick">Ensemble</div>
-    <h2>Jeden Kanal öffnen und hineinschauen</h2>
-    <p>Stelle einen Kanal ein, und die App zeigt sofort, ob ein Signal da ist, ob es schwach ist oder ob nichts kommt. Sobald sie es liest, zeigt sie den ganzen Inhalt.</p>
-  </div>
-  <div class="feat">
-    <div class="f"><h3>Inhalt und Belegung</h3><p>Sender mit Bitrate und Format, Datendienste, Subkanäle mit ihrem Fehlerschutz und die belegten und freien Kapazitätseinheiten.</p></div>
-    <div class="f"><h3>Änderungen und SPI-Logos</h3><p>Was sich von einer Messung zur nächsten ändert, und der Empfang der Logos und Daten, die das Ensemble über die Luft verbreitet.</p></div>
+    <div class="f"><h3>Bilder und Texte</h3><p>Bilder und Live-Text jedes Senders und was gerade auf den anderen läuft.</p></div>
+    <div class="f"><h3>Ohne die App zu öffnen</h3><p>Ein- und ausschalten über die Schnelleinstellungen oder ein Widget – und sehen, was läuft, auf dem Sperrbildschirm oder im Auto.</p></div>
+    <div class="f"><h3>Aufnehmen, was läuft</h3><p>Nimm die Sendung so auf, wie sie ankommt, und behalte die gespielten Titel.</p></div>
+    <div class="f"><h3>Nach deinem Geschmack</h3><p>Equalizer pro Sender, Sleep-Timer sowie Verkehrs- und Nachrichtendurchsagen.</p></div>
   </div>
 </div></section>
 
 <section class="band dark" id="dx"><div class="wrap sec" style="border:0">
   <div class="txt">
-    <div class="kick">DX › Empfang</div>
+    <div class="kick">DX</div>
     <h2>Das Band absuchen und sehen, was reinkommt</h2>
-    <p>Der Scan geht die gewählten Kanäle durch, misst jeden und trägt die gelesenen Ensembles ein. Von jedem Standort lernt die App, was üblich ist – Neues oder Seltenes fällt sofort auf.</p>
+    <p>Die App sucht das Band ab, misst jeden Kanal und lernt, was in deiner Gegend üblich ist. Neues oder Seltenes fällt sofort auf.</p>
   </div>
   <div class="feat">
-    <div class="f"><h3>Endlos- oder geplanter Scan</h3><p>Ein Durchlauf, endlos bis du ihn stoppst, oder zu gewählten Zeiten, ohne das Hören zu unterbrechen. Auf jedem Kanal wartet er länger oder kürzer, je nachdem, was er von deiner Gegend aus schon geliefert hat.</p></div>
-    <div class="f"><h3>Manueller Scan</h3><p>Mit zwei Pfeilen von Kanal zu Kanal: Pegel, SNR Sekunde für Sekunde und Ensemble-Name sofort im Blick, dazu die zuletzt auf jedem Kanal erkannten.</p></div>
-    <div class="f"><h3>Einen Kanal beobachten</h3><p>Der Empfänger bleibt auf einem Kanal und notiert jede Minute Synchronisation, Pegel und SNR – mit grafischem Bericht am Ende.</p></div>
-    <div class="f"><h3>Üblich, gelegentlich oder selten</h3><p>Nach ein paar Scans vom selben Ort wird jedes Ensemble danach eingestuft, wie oft es reinkommt. Seltenes ist meist Überreichweite.</p></div>
-    <div class="f"><h3>Antenne ausrichten</h3><p>SNR und Pegel groß, der erreichte Höchstwert und ein Piepton, der mit dem Signal steigt – so drehst du die Antenne, ohne aufs Handy zu schauen.</p></div>
-    <div class="f"><h3>Prognose, Karte und Ziele</h3><p>Stündliche Tropo-Prognose mit Hinweis bei erwartetem hohen Index, Karte der Senderstandorte Europas und die Ensembles, die du noch nicht empfangen hast, die nächsten zuerst.</p></div>
+    <div class="f"><h3>Scans</h3><p>Ein Durchlauf, endlos oder zu gewählten Zeiten – während du weiterhörst.</p></div>
+    <div class="f"><h3>DX-Alarm</h3><p>Ein Hinweis, wenn ein nie empfangenes Ensemble reinkommt oder sich Überreichweiten auftun.</p></div>
+    <div class="f"><h3>Antenne ausrichten</h3><p>Ein Piepton, der mit dem Signal steigt – so drehst du die Antenne, ohne aufs Handy zu schauen.</p></div>
+    <div class="f"><h3>Tropo-Prognose</h3><p>Stunde für Stunde, damit du weißt, wann sich das Hören lohnt.</p></div>
   </div>
 </div></section>
 
-<section class="band" id="bitacora"><div class="wrap sec">
+<section class="band" id="bitacora"><div class="wrap sec" style="border:0">
   <div class="txt">
-    <div class="kick">DX › Logbuch</div>
+    <div class="kick">Logbuch</div>
     <h2>Alles Empfangene, automatisch eingetragen</h2>
-    <p>Jedes Ensemble, das reinkommt – per Scan, Suchlauf, Beobachtung oder beim Einstellen –, wird mit Signal, Senderstandorten, Datum und Empfangsort eingetragen.</p>
+    <p>Jedes empfangene Ensemble landet im Logbuch. Anhand seines TII-Codes weiß die App, von welchem Senderstandort es kommt, wie weit entfernt und aus welcher Richtung.</p>
     <div class="fig" id="rose" aria-label="Beispiel-Richtungsrose mit den Richtungen der Empfänge"><svg id="roseSvg"></svg></div>
-    <p class="note">Richtungsrose der Übersicht: aus welchen Richtungen die Empfänge kommen.</p>
+    <p class="note">Richtungsrose: aus welchen Richtungen die Empfänge kommen.</p>
   </div>
   <div class="feat">
-    <div class="f"><h3>Nach Tagen, mit Rekorden</h3><p>Ein Ensemble pro Zeile, nach Tagen gruppiert mit der jeweils größten Entfernung, Podium der weitesten und Rekorde pro Land.</p></div>
-    <div class="f"><h3>Filter und Orte</h3><p>Letzte Stunden, Daten, Empfangsorte und Land des Ensembles, frei kombinierbar.</p></div>
-    <div class="f"><h3>Karte und Übersicht</h3><p>Die Empfänge auf der Karte mit einer Linie zu jedem Senderstandort und eine Übersicht mit Ländern, bestem Tag, Uhrzeiten und Richtungsrose.</p></div>
-    <div class="f"><h3>Sitzungen</h3><p>Jeder Scan wird gespeichert, um ihn mit einem anderen zu vergleichen oder zu sehen, in wie vielen jede TII vorkommt.</p></div>
-    <div class="f"><h3>Exportieren</h3><p>CSV-Tabelle im Standardformat der DX-Szene, PDF mit Karte und Tabelle und KML für Google Earth.</p></div>
-    <div class="f"><h3>Verlauf jedes Ensembles</h3><p>Erster und letzter Empfang, bestes Signal, Verlauf, Empfangszeiträume mit Notizen und alle Senderstandorte.</p></div>
+    <div class="f"><h3>Karte und Rekorde</h3><p>Deine Empfänge auf der Karte, mit Entfernungsrekorden pro Land.</p></div>
+    <div class="f"><h3>Scans vergleichen</h3><p>Jeder Scan wird gespeichert, zum Vergleich mit anderen Tagen und Bedingungen.</p></div>
+    <div class="f"><h3>Exportieren</h3><p>Als CSV für die DX-Szene, als PDF mit Karte und als KML für Google Earth.</p></div>
+    <div class="f"><h3>Vom Computer aus</h3><p>Steuere die App im Browser jedes Bildschirms in deinem WLAN.</p></div>
   </div>
 </div></section>
 
-<section class="band" id="transmisores"><div class="wrap sec">
-  <div class="txt">
-    <div class="kick">Senderstandorte</div>
-    <h2>Wissen, woher jedes Signal kommt</h2>
-    <p>Jeder DAB-Sender strahlt einen TII-Code aus. Mit den Senderlisten setzt die App jedes Ensemble mit Entfernung und Richtung auf die Karte und merkt sich, wo du es empfangen hast – so stimmen die Entfernungen auch, wenn du den Ort wechselst.</p>
-  </div>
-  <div class="feat">
-    <div class="f"><h3>Präsenz jeder TII</h3><p>Kommen mehrere Senderstandorte gleichzeitig an, zeigt eine Kapsel, in welchem Anteil der Messungen jeder auftaucht; beim Drehen der Antenne sieht man, wie es sich ändert.</p></div>
-    <div class="f"><h3>Listen und eigene Liste</h3><p>Die öffentliche Liste ist in der App enthalten und wird aktualisiert; dazu deine eigene Senderliste, bearbeitbar und als CSV importierbar.</p></div>
-    <div class="f"><h3>Zweifelhafte TII</h3><p>Durch Störungen entstandene werden ausgeschlossen, und die Sitzungen zeigen, in wie vielen Scans jede auftaucht.</p></div>
-    <div class="f"><h3>Hinweise</h3><p>DX-Alarm, wenn ein nie empfangenes Ensemble reinkommt, eines zurückkehrt oder eine Überreichweite läuft – mit Ton und jeweils eigener Vibration, auch per Telegram.</p></div>
-  </div>
-</div></section>
-
-<section class="band" id="mas"><div class="wrap sec">
-  <div class="txt">
-    <div class="kick">Und außerdem</div>
-    <h2>Vom Sofa aus, nachts und wie du willst</h2>
-  </div>
-  <div class="feat">
-    <div class="f"><h3>Webzugriff</h3><p>Steuere die App im Browser eines Computers, Tablets oder Fernsehers im selben WLAN: Player, Scan, Logbuch, Details und Karte.</p></div>
-    <div class="f"><h3>Darstellung</h3><p>Helles, dunkles oder „Rotes Nachtlicht“-Design für die Nachtsicht, sechs Akzentfarben und wählbare Größe der Oberfläche; auf Tablets standardmäßig größer.</p></div>
-    <div class="f"><h3>Kilometer oder Meilen</h3><p>Alle Entfernungen in der Einheit deiner Wahl, standardmäßig der deines Landes: Logbuch, Karten, Rekorde, PDF und KML.</p></div>
-    <div class="f"><h3>Fünf Sprachen</h3><p>Spanisch, Englisch, Französisch, Italienisch und Deutsch, mit Datumsangaben nach Art der jeweiligen Sprache, einer vollständigen Anleitung mit Suche und einer Einführung beim ersten Start.</p></div>
-    <div class="f"><h3>Sicherungen</h3><p>Sender, Logos, Logbuch, Sitzungen und Orte in einer Sicherung, die sich auf einem anderen Gerät wiederherstellen lässt, mit automatischer wöchentlicher Sicherung.</p></div>
-    <div class="f"><h3>Deine Daten bleiben auf deinem Gerät</h3><p>Standort, Logbuch und Einstellungen werden nur auf dem Gerät gespeichert. Die Datenschutzerklärung der App erklärt, mit welchen Diensten sie sich verbindet und wozu.</p></div>
-    <div class="f"><h3>Hilfe zur Hand</h3><p>Anleitung mit Suche, „Hilfe und Kontakt“ mit E-Mail, Telegram-Gruppe und „Fehler melden“, das das Protokoll der App anhängt.</p></div>
-    <div class="f"><h3>Bildschirm an</h3><p>Bei geöffneter App, nur während Scans und Beobachtungen oder nach Systemeinstellung; beim Ausrichten der Antenne immer.</p></div>
-  </div>
-</div>
-<div class="wrap soon" style="margin-top:28px"><b>Social, demnächst</b><p>Ein Ort, um empfangene Ensembles mit anderen zu teilen und zu sehen, was sie empfangen.</p></div>
-</section>
-
-<section class="band" id="empezar" style="border-top:1px solid var(--line)"><div class="wrap intro">
+<section class="band" id="probar" style="border-top:1px solid var(--line)"><div class="wrap intro">
   <div>
-    <h2>So geht’s los</h2>
-    <p class="note" style="font-size:15px;margin-top:14px">Du brauchst einen unterstützten USB-DAB-Empfänger, ein OTG-Kabel und eine Antenne für VHF-Band III (174 bis 240 MHz).</p>
+    <div class="kick">Ausprobieren</div>
+    <h2>Wir suchen Tester</h2>
+    <p style="margin-top:14px">DABplayDX ist in der Testphase. Wenn du einen unterstützten Empfänger hast und sie als Erste/r ausprobieren willst, schreib uns.</p>
+    <div class="cta" style="margin-bottom:0"><a class="btn main" href="mailto:dabplaydx@gmail.com?subject=Ich%20will%20DABplayDX%20testen">Ich will sie testen</a></div>
   </div>
   <div class="steps">
-    <div><h3>Empfänger anschließen</h3><p>Stick mit dem OTG-Kabel anschließen und die USB-Berechtigung erlauben. In der Statuszeile steht dann „bereit“.</p></div>
-    <div><h3>Ersten Suchlauf starten</h3><p>Unter Sender auf „Suchlauf“ tippen: In etwa 3 Minuten geht er das Band durch und speichert alle Sender nach Ensemble.</p></div>
-    <div><h3>Standort angeben</h3><p>Die Einführung beim ersten Start fragt danach (oder später unter Einstellungen › Mein Standort). Damit berechnet die App Entfernungen und Richtungen, entscheidet, was DX ist, und schlägt Ziele vor.</p></div>
+    <div><h3>Empfänger anschließen</h3><p>Mit dem OTG-Kabel – dann die USB-Berechtigung erlauben.</p></div>
+    <div><h3>Sender suchen</h3><p>In etwa 3 Minuten hast du alle Sender deiner Gegend.</p></div>
+    <div><h3>Standort angeben</h3><p>Damit berechnet die App Entfernungen und weiß, was DX ist.</p></div>
   </div>
-</div></section>
-
-<section class="band" id="glosario" style="border-top:1px solid var(--line)"><div class="wrap">
-  <h2>Begriffe, die dir in der App begegnen</h2>
-  <dl class="gl" style="margin-top:24px">
-    <div><dt>Ensemble</dt><dd>Ein Paket von Sendern, die gemeinsam auf einer Frequenz übertragen werden (auch Multiplex genannt). Erkennbar an seiner EId.</dd></div>
-    <div><dt>Kanal</dt><dd>Jede Frequenz im Band III, von 5A bis 13F. Ein Kanal trägt ein Ensemble.</dd></div>
-    <div><dt>TII</dt><dd>Der Code, den jeder Senderstandort ausstrahlt. Daran erkennt man, woher das Signal kommt.</dd></div>
-    <div><dt>SNR</dt><dd>Signal-Rausch-Abstand in dB: zeigt die tatsächliche Qualität. Je höher, desto besser.</dd></div>
-    <div><dt>CER</dt><dd>Fehler im Signal. Je niedriger, desto besser.</dd></div>
-    <div><dt>dBm und Pegel</dt><dd>Der Eingangspegel einschließlich Rauschen und die Abdeckung von 0 bis 5 Balken.</dd></div>
-    <div><dt>DLS und DL+</dt><dd>Der Text, den der Sender schickt; mit DL+ getrennt nach Titel und Interpret.</dd></div>
-    <div><dt>SPI</dt><dd>Logos und Senderdaten, die das Ensemble über die Luft verbreitet.</dd></div>
-    <div><dt>Tropo</dt><dd>Troposphärische Ausbreitung: wenn das Wetter Signale aus Hunderten von Kilometern durchlässt.</dd></div>
-  </dl>
 </div></section>
 
 <section class="band" id="dudas" style="border-top:1px solid var(--line)"><div class="wrap intro">
   <div>
     <h2>Häufige Fragen</h2>
-    <p class="note" style="font-size:15px;margin-top:14px">Alle stehen ausführlicher in der Anleitung der App. Wenn du keine Antwort findest, schreib an <b>dabplaydx@gmail.com</b>.</p>
+    <p class="note" style="font-size:15px;margin-top:14px">Alles Weitere erklärt die Anleitung in der App.</p>
   </div>
   <div class="faq">
-    <details><summary>Funktioniert ein RTL-SDR-Stick?</summary><p>Nein. DABplayDX funktioniert nur mit USB-DAB-Empfängern für Android (siehe „Was du brauchst“). RTL-SDR und andere SDR-Empfänger werden nicht unterstützt.</p></details>
-    <details><summary>Der Empfänger wird nicht erkannt</summary><p>Prüfe das OTG-Kabel und erlaube die USB-Berechtigung, nach der Android fragt. Steht in der Statuszeile „Fehler“, zieh den Stick ab und steck ihn wieder ein.</p></details>
-    <details><summary>Bricht im Hintergrund oder bei ausgeschaltetem Bildschirm ab</summary><p>Manche Hersteller beenden Apps, um Akku zu sparen. Nimm DABplayDX in den Systemeinstellungen von der Akku-Optimierung aus und erlaube die Ausführung im Hintergrund.</p></details>
-    <details><summary>Signal ist da, aber das Ensemble wird nicht gelesen</summary><p>Es kommt DAB-Energie an, aber nicht genug zum Dekodieren. Richte die Antenne unter DX › Empfang › Antenne aus oder warte auf bessere Ausbreitung.</p></details>
-    <details><summary>Ein Orts-Ensemble erscheint als Empfang</summary><p>Das Logbuch trägt alles Empfangene ein, auch Ortssender. Mit „Auslassen“ im Logbuch trägt der Scan es nicht mehr ein, und als lokal markiert unter Sender zählt es nicht mehr als DX.</p></details>
-    <details><summary>Ist eine TII echt, die nur einmal auftaucht?</summary><p>Es kann Überreichweite oder eine Störung sein. Markiere mehrere Scans unter Sitzungen und schau, in wie vielen sie vorkommt: Wiederholt sie sich, ist sie fast sicher echt.</p></details>
-    <details><summary>Wie übertrage ich alles auf ein anderes Gerät?</summary><p>Einstellungen › Sicherung teilen und auf dem anderen Gerät Einstellungen › Sicherung wiederherstellen. Aufnahmen werden separat unter Multimedia › Aufnahmen › Exportieren übertragen.</p></details>
+    <details><summary>Funktioniert ein RTL-SDR-Stick?</summary><p>Nein. DABplayDX funktioniert nur mit USB-DAB-Empfängern für Android. RTL-SDR und andere SDR-Empfänger werden nicht unterstützt.</p></details>
+    <details><summary>Braucht sie Internet?</summary><p>Zum Hören nicht: Der Ton kommt über den Empfänger. Internet wird nur für Extras wie die Karte oder die Tropo-Prognose genutzt.</p></details>
+    <details><summary>Ist sie nur für DX?</summary><p>Nein. Wer nur Radio hören will, hat einen vollwertigen DAB+-Player. Der DX-Teil ist da, wann immer du Lust hast.</p></details>
+    <details><summary>Läuft sie auf Tablets?</summary><p>Ja, und die Oberfläche passt sich dem großen Bildschirm an.</p></details>
   </div>
 </div></section>
 
 <footer class="band"><div class="wrap">
   <a class="brand" href="#inicio" style="color:#fff"><svg><use href="#logo"/></svg>DABplayDX</a>
   <span>DAB+-Radio und DX für Android · Entwickelt in Spanien</span>
+  <span>Beispielbildschirme</span>
   <a href="mailto:dabplaydx@gmail.com">dabplaydx@gmail.com</a>
 </div></footer>
 

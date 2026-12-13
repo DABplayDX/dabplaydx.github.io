@@ -97,9 +97,6 @@ nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .dark .kick{color:var(--gold)}
 .dark .txt>p,.dark .f p{color:#cfe3d3}
 .dark .f{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
-.soon{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-top:8px}
-.soon b{font-family:Archivo,sans-serif;font-size:20px}
-.soon p{color:var(--soft);flex:1 1 280px}
 footer{background:var(--g1);color:#cfe3d3;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
 .note{font-size:13px;color:var(--soft);margin-top:10px}
@@ -111,17 +108,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
 .kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .kit .f h3{display:flex;gap:10px;align-items:baseline}
 .kit code{font:13px ui-monospace,Consolas,monospace;background:color-mix(in srgb,var(--g3) 14%,transparent);padding:1px 5px;border-radius:4px;white-space:nowrap}
-.gl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px;margin:0}
-.gl div{border-top:1px solid var(--line);padding-top:12px}
-.gl dt{font-weight:600}.gl dd{margin:4px 0 0;color:var(--soft);font-size:15px}
 .faq{display:grid;gap:10px}
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 18px}
 .faq summary{cursor:pointer;font-weight:600;padding:14px 0;min-height:44px;list-style-position:outside}
 .faq summary:focus-visible{outline:2px solid var(--g3);outline-offset:4px;border-radius:4px}
 .faq p{color:var(--soft);padding-bottom:16px;font-size:15px}
-@media(max-width:900px){.gl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.hero .wrap,.intro,.sec{grid-template-columns:minmax(0,1fr)}.phone{margin-bottom:-110px}.labs{display:none}}
-@media(max-width:600px){.feat,.kit,.gl{grid-template-columns:minmax(0,1fr)}.lang{order:0;margin-left:auto}.links{order:4;margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;font-size:14px}.links a{flex:none}.bars{height:110px;gap:2px}.grp{gap:2px;font-size:12px}.pano{padding-top:130px}}
+@media(max-width:600px){.feat,.kit{grid-template-columns:minmax(0,1fr)}.lang{order:0;margin-left:auto}.links{order:4;margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;font-size:14px}.links a{flex:none}.bars{height:110px;gap:2px}.grp{gap:2px;font-size:12px}.pano{padding-top:130px}}
 @media(prefers-reduced-motion:no-preference){.bars div{transform-origin:bottom;animation:up .9s cubic-bezier(.2,.8,.2,1) both}@keyframes up{from{transform:scaleY(.05)}}}
 </style>
 </head>
@@ -145,16 +138,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
 <nav><div class="wrap">
   <a class="brand" href="#inicio"><svg><use href="#logo"/></svg>DABplayDX</a>
   <!--LANGS--><div class="lang"><a href="../index.html" lang="es">ES</a><a href="../en/index.html" lang="en">EN</a><a href="index.html" lang="fr" aria-current="page">FR</a><a href="../it/index.html" lang="it">IT</a><a href="../de/index.html" lang="de">DE</a></div><!--/LANGS-->
-  <div class="links"><a href="#necesitas">Ce qu’il vous faut</a><a href="#escuchar">Écouter</a><a href="#dx">DX</a><a href="#bitacora">Journal</a><a href="#transmisores">Émetteurs</a><a href="#mas">Plus</a><a href="#empezar">Démarrer</a><a href="#dudas">Questions</a></div>
+  <div class="links"><a href="#necesitas">Ce qu’il vous faut</a><a href="#escuchar">Écouter</a><a href="#dx">DX</a><a href="#bitacora">Journal</a><a href="#probar">Essayez-la</a><a href="#dudas">Questions</a></div>
 </div></nav>
 
 <header class="hero band" id="inicio">
   <div class="wrap">
     <div>
       <h1>La radio DAB+ sur votre Android, et tout ce qui vient de loin</h1>
-      <p class="lead">DABplayDX transforme votre téléphone ou votre tablette en récepteur DAB+ complet grâce à une clé USB. Pour écouter la radio numérique avec ses images et ses textes, et pour pratiquer le DX : balayer la bande, identifier chaque émetteur et garder la trace de tout ce que vous recevez.</p>
+      <p class="lead">Avec une clé USB, votre téléphone ou votre tablette devient un récepteur DAB+. Pour écouter la radio numérique avec tout ce qu’elle diffuse, et partir à la chasse aux signaux venus de loin.</p>
       <div class="needs"><span>Android 8 ou plus récent</span><span>Récepteur DAB USB pour Android (pas de RTL-SDR)</span><span>Câble OTG</span><span>Antenne bande III</span></div>
-      <div class="cta"><a class="btn main" href="#empezar">Pour commencer</a><a class="btn alt" href="#necesitas">Ce qu’il vous faut</a></div>
+      <div class="cta"><a class="btn main" href="#probar">Je veux l’essayer</a><a class="btn alt" href="#necesitas">Ce qu’il vous faut</a></div>
     </div>
     <div class="phone" role="img" aria-label="Écran de DABplayDX avec les résultats d’un balayage">
       <div class="scr">
@@ -177,36 +170,23 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
 </header>
 
 <div class="facts" aria-label="Chiffres clés">
-  <div><b>38 canaux</b><span>de 5A à 13F, toute la bande III</span></div>
-  <div><b>174–240 MHz</b><span>parcourus à chaque balayage</span></div>
-  <div><b>CSV · PDF · KML</b><span>pour exporter le journal</span></div>
-  <div><b>200 sessions</b><span>de balayage gardées pour comparer</span></div>
-  <div><b>5 langues</b><span>espagnol, anglais, français, italien et allemand</span></div>
+  <div><b>38 canaux</b><span>toute la bande III, de 174 à 240 MHz</span></div>
+  <div><b>TII</b><span>chaque multiplex sur la carte, avec sa distance et sa direction</span></div>
+  <div><b>CSV · PDF · KML</b><span>votre journal, aux formats de la communauté DX</span></div>
 </div>
 
-<section class="band" id="que-es"><div class="wrap intro">
-  <div>
-    <h2>Un récepteur DAB+ complet, pensé aussi pour les DXeurs</h2>
-  </div>
-  <div>
-    <p>Branchez le récepteur, lancez la première recherche et toutes les stations sont regroupées par multiplex, avec leurs logos, leurs textes et leurs diaporamas. Jusque-là, une bonne radio.</p>
-    <p>La différence, c’est tout le reste : DABplayDX mesure chaque canal de la bande III, lit les codes TII pour savoir de quel émetteur arrive chaque multiplex, à quelle distance et dans quelle direction, et note tout dans un journal avec carte, statistiques et export aux formats utilisés par la communauté DX.</p>
-    <p class="note">Les écrans et le panorama de cette page sont des exemples.</p>
-  </div>
-</div></section>
-
-<section class="band" id="necesitas"><div class="wrap sec">
+<section class="band" id="necesitas"><div class="wrap sec" style="border:0">
   <div class="txt">
     <div class="kick">Ce qu’il vous faut</div>
     <h2>Quatre choses, et la radio joue</h2>
-    <p>L’application n’utilise ni la radio FM du téléphone ni internet pour le son : tout passe par le récepteur USB, comme sur un tuner de salon.</p>
+    <p>Le son ne passe ni par internet ni par la radio FM du téléphone : tout passe par le récepteur USB, comme sur un tuner de salon.</p>
     <p class="warn"><b>Ne fonctionne pas avec les RTL-SDR.</b> Les clés SDR (RTL2832U et similaires) ne sont pas compatibles : DABplayDX fonctionne uniquement avec des récepteurs DAB USB conçus pour Android, qui décodent eux-mêmes le signal.</p>
   </div>
   <div class="kit">
-    <div class="f"><h3>Android 8 ou plus récent</h3><p>Téléphone ou tablette avec USB OTG, c’est-à-dire capable d’alimenter un périphérique USB. Sur tablette, l’interface s’agrandit toute seule.</p></div>
-    <div class="f"><h3>Récepteur DAB USB</h3><p>Clés avec ces identifiants USB : <code>16C0:05DC</code> (celles à puce RaonTech), <code>1D19:110D</code>, <code>0FD9:004C</code> et <code>0416:B003</code>. Si vous en branchez une autre, l’application indique qu’elle n’est pas compatible. Les RTL-SDR ne fonctionnent pas.</p></div>
-    <div class="f"><h3>Câble OTG</h3><p>De la prise de la clé au port USB‑C ou micro‑USB de l’appareil. Pour les longues sessions, mieux vaut un câble avec prise de charge.</p></div>
-    <div class="f"><h3>Antenne bande III</h3><p>Une antenne intérieure suffit pour les stations locales. Pour le DX, une antenne extérieure orientable : l’application a un écran pour la pointer.</p></div>
+    <div class="f"><h3>Android 8 ou plus récent</h3><p>Téléphone ou tablette avec USB OTG, c’est-à-dire capable d’alimenter un périphérique USB.</p></div>
+    <div class="f"><h3>Récepteur DAB USB</h3><p>Compatibles : <code>16C0:05DC</code> (puce RaonTech), <code>1D19:110D</code>, <code>0FD9:004C</code> et <code>0416:B003</code>.</p></div>
+    <div class="f"><h3>Câble OTG</h3><p>De la clé au port USB‑C ou micro‑USB de l’appareil.</p></div>
+    <div class="f"><h3>Antenne bande III</h3><p>Une antenne intérieure suffit pour écouter. Pour le DX, mieux vaut une antenne extérieure orientable.</p></div>
   </div>
 </div></section>
 
@@ -214,143 +194,77 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
   <div class="txt">
     <div class="kick">Écouter</div>
     <h2>La radio numérique, avec tout ce qu’elle diffuse</h2>
-    <p>Chaque station arrive avec son logo, le texte qu’elle envoie et les images de son diaporama. Les favorites sont à un geste en haut de l’écran, et la radio s’allume et s’arrête sans ouvrir l’application.</p>
+    <p>Chaque station arrive avec son logo, son texte et ses images. Vos favorites, toujours à portée de main.</p>
   </div>
   <div class="feat">
-    <div class="f"><h3>Lecteur et Fiche</h3><p>Diapositives, texte en direct et une Fiche avec les données techniques : format, débit, signal, émetteurs, analyse audio. À partager en image ou en PDF.</p></div>
-    <div class="f"><h3>Sans ouvrir l’application</h3><p>Une vignette des réglages rapides d’Android et un widget lancent la dernière station ou l’arrêtent. Dans le volet de notifications, sur l’écran de verrouillage et dans la voiture, le texte long défile par morceaux pour être lu en entier.</p></div>
-    <div class="f"><h3>Multimédia</h3><p>Les diapositives reçues sont conservées d’une session à l’autre et s’agrandissent en plein écran. Et sous chaque station, ce que diffusent les autres en ce moment.</p></div>
-    <div class="f"><h3>Favorites et nouveautés</h3><p>Favorites numérotées et réorganisables dans une bande que l’on peut masquer, et une vue de ce qui a changé depuis la dernière recherche : stations nouvelles, renommées ou qui cessent d’émettre.</p></div>
-    <div class="f"><h3>Enregistrer et garder les titres</h3><p>Enregistrez le son tel qu’il arrive (MP2 ou AAC) et gardez l’historique de ce qui passe, avec titre et artiste quand la station utilise DL+.</p></div>
-    <div class="f"><h3>À votre goût</h3><p>Égaliseur par station, minuterie d’arrêt, annonces trafic et infos, et reprise de la dernière station au branchement du récepteur.</p></div>
-  </div>
-</div></section>
-
-<section class="band" id="multiplex"><div class="wrap sec">
-  <div class="txt">
-    <div class="kick">Multiplex</div>
-    <h2>Ouvrez n’importe quel canal et regardez dedans</h2>
-    <p>Réglez un canal et l’application dit aussitôt s’il y a du signal, s’il est faible ou s’il n’y a rien. Une fois lu, elle montre tout son contenu.</p>
-  </div>
-  <div class="feat">
-    <div class="f"><h3>Contenu et occupation</h3><p>Stations avec débit et format, services de données, sous-canaux avec leur protection et unités de capacité utilisées et libres.</p></div>
-    <div class="f"><h3>Changements et logos SPI</h3><p>Ce qui change d’une lecture à l’autre, et le téléchargement par voie hertzienne des logos et données que publie le multiplex.</p></div>
+    <div class="f"><h3>Images et textes</h3><p>Les diapositives et le texte en direct de chaque station, et ce que diffusent les autres en ce moment.</p></div>
+    <div class="f"><h3>Sans ouvrir l’application</h3><p>Allumez-la ou arrêtez-la depuis les réglages rapides ou un widget, et lisez ce qui passe sur l’écran de verrouillage ou dans la voiture.</p></div>
+    <div class="f"><h3>Enregistrez ce qui passe</h3><p>Enregistrez l’émission telle qu’elle arrive et gardez la liste des titres diffusés.</p></div>
+    <div class="f"><h3>À votre goût</h3><p>Égaliseur par station, minuterie d’arrêt et annonces trafic et infos.</p></div>
   </div>
 </div></section>
 
 <section class="band dark" id="dx"><div class="wrap sec" style="border:0">
   <div class="txt">
-    <div class="kick">DX › Capter</div>
+    <div class="kick">DX</div>
     <h2>Balayez la bande et voyez ce qui rentre</h2>
-    <p>Le balayage parcourt les canaux choisis, mesure chacun et note les multiplex qu’il lit. Depuis chaque lieu, l’application apprend ce qui est habituel, et le nouveau ou le rare ressort dès qu’il apparaît.</p>
+    <p>L’application parcourt la bande, mesure chaque canal et apprend ce qui est habituel depuis votre zone. Le nouveau ou le rare ressort dès qu’il apparaît.</p>
   </div>
   <div class="feat">
-    <div class="f"><h3>Balayage continu ou programmé</h3><p>Un tour, l’un après l’autre jusqu’à ce que vous l’arrêtiez, ou aux heures choisies sans interrompre l’écoute. Sur chaque canal, il attend plus ou moins selon ce qu’il a donné auparavant depuis votre zone.</p></div>
-    <div class="f"><h3>Balayage manuel</h3><p>Passez d’un canal à l’autre avec deux flèches et voyez aussitôt le niveau, le SNR seconde par seconde et le nom du multiplex, avec les derniers identifiés sur chaque canal.</p></div>
-    <div class="f"><h3>Surveiller un canal</h3><p>Le récepteur reste sur un canal et note chaque minute la synchronisation, le niveau et le SNR, avec un rapport graphique à la fin.</p></div>
-    <div class="f"><h3>Habituel, occasionnel ou rare</h3><p>Après quelques balayages depuis le même lieu, chaque multiplex est classé selon ce qui rentre d’habitude. Le rare, c’est souvent de la propagation.</p></div>
-    <div class="f"><h3>Orienter l’antenne</h3><p>Le SNR et le niveau en grand, le maximum atteint et un bip qui monte avec le signal, pour tourner l’antenne sans regarder le téléphone.</p></div>
-    <div class="f"><h3>Prévision, carte et objectifs</h3><p>Prévision troposphérique heure par heure avec alerte quand un indice élevé est attendu, carte des émetteurs d’Europe et les multiplex que vous n’avez pas encore reçus, du plus proche au plus lointain.</p></div>
+    <div class="f"><h3>Balayages</h3><p>Un tour, en continu ou aux heures choisies, pendant que vous continuez à écouter.</p></div>
+    <div class="f"><h3>Alerte DX</h3><p>Une alerte quand arrive un multiplex jamais reçu ou que la propagation s’ouvre.</p></div>
+    <div class="f"><h3>Orienter l’antenne</h3><p>Un bip qui monte avec le signal, pour tourner l’antenne sans regarder le téléphone.</p></div>
+    <div class="f"><h3>Prévision tropo</h3><p>Heure par heure, pour savoir quand ça vaut la peine d’écouter.</p></div>
   </div>
 </div></section>
 
-<section class="band" id="bitacora"><div class="wrap sec">
+<section class="band" id="bitacora"><div class="wrap sec" style="border:0">
   <div class="txt">
-    <div class="kick">DX › Journal</div>
+    <div class="kick">Journal</div>
     <h2>Tout ce qui est reçu, noté tout seul</h2>
-    <p>Chaque multiplex qui rentre, par balayage, recherche, surveillance ou en le réglant, est noté avec son signal, ses émetteurs, la date et le lieu depuis lequel vous l’avez reçu.</p>
+    <p>Chaque multiplex reçu entre dans le journal. Grâce à son code TII, l’application sait de quel émetteur il vient, à quelle distance et dans quelle direction.</p>
     <div class="fig" id="rose" aria-label="Rose des directions d’exemple avec les directions des captures"><svg id="roseSvg"></svg></div>
-    <p class="note">Rose des directions du Bilan : d’où arrivent les captures.</p>
+    <p class="note">Rose des directions : d’où arrivent les captures.</p>
   </div>
   <div class="feat">
-    <div class="f"><h3>Par jour, avec records</h3><p>Un multiplex par ligne, regroupés par jour avec la distance maximale de chacun, podium des plus lointains et records par pays.</p></div>
-    <div class="f"><h3>Filtres et lieux</h3><p>Dernières heures, dates, lieux de réception et pays du multiplex, combinables entre eux.</p></div>
-    <div class="f"><h3>Carte et bilan</h3><p>Les captures sur la carte avec une ligne jusqu’à chaque émetteur, et un bilan avec pays, meilleur jour, heures et rose des directions.</p></div>
-    <div class="f"><h3>Sessions</h3><p>Chaque balayage est conservé pour le comparer à un autre ou voir dans combien apparaît chaque TII.</p></div>
-    <div class="f"><h3>Exporter</h3><p>Tableau CSV au format standard de la communauté DX, PDF avec carte et tableau, et KML pour Google Earth.</p></div>
-    <div class="f"><h3>Historique de chaque multiplex</h3><p>Première et dernière fois, meilleur signal, évolution, périodes de réception avec notes et tous ses émetteurs.</p></div>
+    <div class="f"><h3>Carte et records</h3><p>Vos captures sur la carte, avec les records de distance par pays.</p></div>
+    <div class="f"><h3>Comparer les balayages</h3><p>Chaque balayage est conservé pour le comparer à d’autres jours et d’autres conditions.</p></div>
+    <div class="f"><h3>Exporter</h3><p>En CSV pour la communauté DX, en PDF avec carte et en KML pour Google Earth.</p></div>
+    <div class="f"><h3>Depuis l’ordinateur</h3><p>Pilotez l’application depuis le navigateur de n’importe quel écran de votre Wi‑Fi.</p></div>
   </div>
 </div></section>
 
-<section class="band" id="transmisores"><div class="wrap sec">
-  <div class="txt">
-    <div class="kick">Émetteurs</div>
-    <h2>Sachez d’où vient chaque signal</h2>
-    <p>Chaque émetteur DAB envoie un code TII. Grâce aux listes d’émetteurs, l’application place chaque multiplex sur la carte avec sa distance et sa direction, et retient d’où vous l’avez reçu pour que les distances restent justes même si vous changez de lieu.</p>
-  </div>
-  <div class="feat">
-    <div class="f"><h3>Présence de chaque TII</h3><p>Quand plusieurs émetteurs arrivent à la fois, une pastille indique dans quelle part des lectures apparaît chacun ; en bougeant l’antenne, on voit comment ça change.</p></div>
-    <div class="f"><h3>Listes publiques et liste personnelle</h3><p>La liste publique est fournie avec l’application et se met à jour ; en plus, votre propre liste d’émetteurs, modifiable et importable en CSV.</p></div>
-    <div class="f"><h3>TII douteux</h3><p>Ceux dus aux interférences sont exclus, et les sessions montrent dans combien de balayages apparaît chacun.</p></div>
-    <div class="f"><h3>Alertes</h3><p>Alerte DX à la réception d’un multiplex jamais capté, d’un multiplex qui revient ou d’une ouverture en cours, avec son et une vibration différente pour chaque cas, aussi par Telegram.</p></div>
-  </div>
-</div></section>
-
-<section class="band" id="mas"><div class="wrap sec">
-  <div class="txt">
-    <div class="kick">Et aussi</div>
-    <h2>Depuis le canapé, de nuit et à votre façon</h2>
-  </div>
-  <div class="feat">
-    <div class="f"><h3>Accès web</h3><p>Pilotez l’application depuis le navigateur d’un ordinateur, d’une tablette ou d’un téléviseur du même Wi‑Fi : lecteur, balayage, journal, Fiche et carte.</p></div>
-    <div class="f"><h3>Apparence</h3><p>Thème clair, sombre ou « Nuit rouge » pour préserver la vision nocturne, six couleurs d’accentuation et taille de l’interface au choix ; sur tablette, plus grande par défaut.</p></div>
-    <div class="f"><h3>Kilomètres ou miles</h3><p>Toutes les distances dans l’unité de votre choix, celle de votre pays par défaut : journal, cartes, records, PDF et KML.</p></div>
-    <div class="f"><h3>Cinq langues</h3><p>Espagnol, anglais, français, italien et allemand, avec les dates à la manière de chacun, un guide d’utilisation complet avec recherche et une présentation au premier lancement.</p></div>
-    <div class="f"><h3>Sauvegardes</h3><p>Stations, logos, journal, sessions et lieux dans une sauvegarde à restaurer sur un autre appareil, avec sauvegarde automatique hebdomadaire.</p></div>
-    <div class="f"><h3>Vos données restent sur votre appareil</h3><p>Position, journal et réglages ne sont enregistrés que sur l’appareil. La politique de confidentialité de l’application explique à quels services elle se connecte et pourquoi.</p></div>
-    <div class="f"><h3>De l’aide à portée de main</h3><p>Guide d’utilisation avec recherche, « Aide et contact » avec e-mail, groupe Telegram et « Signaler un bug », qui joint le journal de l’application.</p></div>
-    <div class="f"><h3>Écran allumé</h3><p>Application ouverte, seulement pendant les balayages et surveillances, ou selon le système ; toujours pour orienter l’antenne.</p></div>
-  </div>
-</div>
-<div class="wrap soon" style="margin-top:28px"><b>Social, bientôt</b><p>Un espace pour partager avec d’autres passionnés les multiplex que vous captez et voir ce qu’ils reçoivent.</p></div>
-</section>
-
-<section class="band" id="empezar" style="border-top:1px solid var(--line)"><div class="wrap intro">
+<section class="band" id="probar" style="border-top:1px solid var(--line)"><div class="wrap intro">
   <div>
-    <h2>Pour commencer</h2>
-    <p class="note" style="font-size:15px;margin-top:14px">Il vous faut un récepteur DAB USB compatible, un câble OTG et une antenne pour la bande III VHF (174 à 240 MHz).</p>
+    <div class="kick">Essayez-la</div>
+    <h2>Nous cherchons des testeurs</h2>
+    <p style="margin-top:14px">DABplayDX est en phase de test. Si vous avez un récepteur compatible et voulez l’essayer avant tout le monde, écrivez-nous.</p>
+    <div class="cta" style="margin-bottom:0"><a class="btn main" href="mailto:dabplaydx@gmail.com?subject=Je%20veux%20essayer%20DABplayDX">Je veux l’essayer</a></div>
   </div>
   <div class="steps">
-    <div><h3>Branchez le récepteur</h3><p>Branchez la clé avec le câble OTG et acceptez l’autorisation USB. La ligne d’état indiquera « prêt ».</p></div>
-    <div><h3>Lancez la première recherche</h3><p>Dans Stations, touchez « Recherche » : en 3 minutes environ, elle parcourt la bande et enregistre toutes les stations par multiplex.</p></div>
-    <div><h3>Indiquez votre position</h3><p>La présentation au premier lancement vous la demande (ou plus tard, dans Réglages › Ma position). Avec elle, l’application calcule distances et directions, décide de ce qui est du DX et vous propose des objectifs.</p></div>
+    <div><h3>Branchez le récepteur</h3><p>Avec le câble OTG, puis acceptez l’autorisation USB.</p></div>
+    <div><h3>Recherchez les stations</h3><p>En 3 minutes environ, vous aurez toutes celles de votre zone.</p></div>
+    <div><h3>Indiquez votre position</h3><p>Ainsi l’application calcule les distances et sait ce qui est du DX.</p></div>
   </div>
-</div></section>
-
-<section class="band" id="glosario" style="border-top:1px solid var(--line)"><div class="wrap">
-  <h2>Les mots que vous verrez dans l’application</h2>
-  <dl class="gl" style="margin-top:24px">
-    <div><dt>Multiplex</dt><dd>Un ensemble de stations diffusées ensemble sur une même fréquence. Il est identifié par son EId.</dd></div>
-    <div><dt>Canal</dt><dd>Chaque fréquence de la bande III, de 5A à 13F. Un canal porte un multiplex.</dd></div>
-    <div><dt>TII</dt><dd>Le code émis par chaque émetteur. Il permet de savoir d’où vient le signal.</dd></div>
-    <div><dt>SNR</dt><dd>Le rapport signal/bruit en dB : il indique la qualité réelle. Plus il est élevé, mieux c’est.</dd></div>
-    <div><dt>CER</dt><dd>Les erreurs dans le signal. Plus il est bas, mieux c’est.</dd></div>
-    <div><dt>dBm et niveau</dt><dd>Le niveau d’entrée, bruit compris, et la couverture de 0 à 5 barres.</dd></div>
-    <div><dt>DLS et DL+</dt><dd>Le texte qu’envoie la station ; avec DL+, séparé en titre et artiste.</dd></div>
-    <div><dt>SPI</dt><dd>Logos et données des stations que le multiplex diffuse par voie hertzienne.</dd></div>
-    <div><dt>Tropo</dt><dd>La propagation troposphérique : quand la météo laisse arriver des signaux de centaines de kilomètres.</dd></div>
-  </dl>
 </div></section>
 
 <section class="band" id="dudas" style="border-top:1px solid var(--line)"><div class="wrap intro">
   <div>
     <h2>Questions fréquentes</h2>
-    <p class="note" style="font-size:15px;margin-top:14px">Elles sont toutes dans le Guide d’utilisation de l’application, plus en détail. Si vous ne trouvez pas la réponse, écrivez à <b>dabplaydx@gmail.com</b>.</p>
+    <p class="note" style="font-size:15px;margin-top:14px">Tout le reste est expliqué dans le Guide d’utilisation de l’application.</p>
   </div>
   <div class="faq">
-    <details><summary>Une clé RTL-SDR fonctionne-t-elle ?</summary><p>Non. DABplayDX ne fonctionne qu’avec des récepteurs DAB USB pour Android (ceux de la section « Ce qu’il vous faut »). Les RTL-SDR et autres récepteurs SDR ne sont pas compatibles.</p></details>
-    <details><summary>Le récepteur n’apparaît pas</summary><p>Vérifiez le câble OTG et acceptez l’autorisation USB demandée par Android. Si la ligne d’état indique « erreur », débranchez la clé et rebranchez-la.</p></details>
-    <details><summary>Ça s’arrête en arrière-plan ou écran éteint</summary><p>Certains fabricants ferment les applications pour économiser la batterie. Dans les réglages du système, retirez DABplayDX de l’optimisation de la batterie et autorisez-la en arrière-plan.</p></details>
-    <details><summary>Il y a du signal mais le multiplex n’est pas lu</summary><p>De l’énergie DAB arrive, mais pas assez pour décoder. Orientez l’antenne depuis DX › Capter › Antenne ou attendez que la propagation s’améliore.</p></details>
-    <details><summary>Un multiplex local apparaît comme capture</summary><p>Le journal note tout ce qui est reçu, le local compris. Avec « Exclure » dans le Journal, le balayage cesse de le noter, et en le marquant comme local dans Stations, il ne compte plus comme DX.</p></details>
-    <details><summary>Un TII vu une seule fois est-il réel ?</summary><p>Ce peut être de la propagation ou une interférence. Cochez plusieurs balayages dans Sessions et regardez dans combien il apparaît : s’il se répète, il est presque sûrement réel.</p></details>
-    <details><summary>Comment tout transférer sur un autre appareil ?</summary><p>Réglages › Partager une sauvegarde puis, sur l’autre, Réglages › Restaurer une sauvegarde. Les enregistrements se transfèrent à part depuis Multimédia › Enregistrements › Exporter.</p></details>
+    <details><summary>Une clé RTL-SDR fonctionne-t-elle ?</summary><p>Non. DABplayDX ne fonctionne qu’avec des récepteurs DAB USB pour Android. Les RTL-SDR et autres récepteurs SDR ne sont pas compatibles.</p></details>
+    <details><summary>Faut-il internet ?</summary><p>Pas pour écouter : le son arrive par le récepteur. Internet ne sert qu’aux extras comme la carte ou la prévision troposphérique.</p></details>
+    <details><summary>Est-ce seulement pour le DX ?</summary><p>Non. Si vous voulez juste écouter la radio, c’est un lecteur DAB+ complet. La partie DX est là quand l’envie vous prend.</p></details>
+    <details><summary>Fonctionne-t-elle sur tablette ?</summary><p>Oui, et l’interface s’adapte au grand écran.</p></details>
   </div>
 </div></section>
 
 <footer class="band"><div class="wrap">
   <a class="brand" href="#inicio" style="color:#fff"><svg><use href="#logo"/></svg>DABplayDX</a>
   <span>Radio DAB+ et DX pour Android · Fabriqué en Espagne</span>
+  <span>Écrans d’exemple</span>
   <a href="mailto:dabplaydx@gmail.com">dabplaydx@gmail.com</a>
 </div></footer>
 
