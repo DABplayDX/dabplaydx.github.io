@@ -25,7 +25,6 @@
   if (want !== 'es' && /^(en|fr|it|de)$/.test(want)) location.replace(want + '/index.html' + location.hash);
 })();
 </script>
-
 <!--HREFLANG--><link rel="alternate" hreflang="es" href="index.html"><link rel="alternate" hreflang="en" href="en/index.html"><link rel="alternate" hreflang="fr" href="fr/index.html"><link rel="alternate" hreflang="it" href="it/index.html"><link rel="alternate" hreflang="de" href="de/index.html"><link rel="alternate" hreflang="x-default" href="en/index.html"><!--/HREFLANG-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -111,6 +110,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .sec .kick{color:var(--g3);font-weight:600;font-size:15px;margin-bottom:10px}
 .sec .txt>p{color:var(--soft);margin-top:14px;max-width:36em}
 .feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.f.wide{grid-column:1/-1}
 .f{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .f p{color:var(--soft);font-size:15px;margin-top:6px}
 .fig{position:relative;min-height:300px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:22px}
@@ -238,7 +238,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
     <div class="f"><h3>Barridos</h3><p>Una ronda, sin parar o a las horas que elijas, mientras sigues escuchando.</p></div>
     <div class="f"><h3>Alerta de DX</h3><p>Un aviso cuando entra un múltiplex que nunca habías recibido o se abre la propagación.</p></div>
     <div class="f"><h3>Orientar la antena</h3><p>Un pitido que sube con la señal, para girar la antena sin mirar el móvil.</p></div>
-    <div class="f"><h3>Previsión tropo</h3><p>Hora a hora, para saber cuándo merece la pena escuchar.</p></div>
+    <div class="f"><h3>Planificar la salida</h3><p>La tropo prevista para los próximos cuatro días, a qué altura está la capa buena y desde cuál de tus lugares conviene escuchar; y cómo llegaría cada múltiplex que te falta, según el relieve.</p></div>
   </div>
 </div></section>
 
@@ -252,9 +252,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
   </div>
   <div class="feat">
     <div class="f"><h3>Mapa y récords</h3><p>Tus captaciones en el mapa, con los récords de distancia por país.</p></div>
+    <div class="f"><h3>Perfil del terreno</h3><p>El relieve entre tú y cada transmisor: qué montaña tapa la señal y desde cuál de tus lugares llega mejor.</p></div>
     <div class="f"><h3>Comparar barridos</h3><p>Cada barrido se guarda para compararlo con otros días y otras condiciones.</p></div>
     <div class="f"><h3>Exportar</h3><p>En CSV para la comunidad DX, en PDF con mapa y en KML para Google Earth.</p></div>
-    <div class="f"><h3>Desde el ordenador</h3><p>Maneja la app desde el navegador de cualquier pantalla de tu Wi‑Fi.</p></div>
+    <div class="f wide"><h3>Desde el ordenador</h3><p>Maneja la app desde el navegador de cualquier pantalla de tu Wi‑Fi.</p></div>
   </div>
 </div></section>
 

@@ -25,7 +25,6 @@
   if (want !== 'es' && /^(en|fr|it|de)$/.test(want)) location.replace(want + '/index.html' + location.hash);
 })();
 </script>
-
 <!--HREFLANG--><link rel="alternate" hreflang="es" href="../index.html"><link rel="alternate" hreflang="en" href="../en/index.html"><link rel="alternate" hreflang="fr" href="../fr/index.html"><link rel="alternate" hreflang="it" href="../it/index.html"><link rel="alternate" hreflang="de" href="index.html"><link rel="alternate" hreflang="x-default" href="../en/index.html"><!--/HREFLANG-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -111,6 +110,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .sec .kick{color:var(--g3);font-weight:600;font-size:15px;margin-bottom:10px}
 .sec .txt>p{color:var(--soft);margin-top:14px;max-width:36em}
 .feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.f.wide{grid-column:1/-1}
 .f{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .f p{color:var(--soft);font-size:15px;margin-top:6px}
 .fig{position:relative;min-height:300px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:22px}
@@ -238,7 +238,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
     <div class="f"><h3>Scans</h3><p>Ein Durchlauf, endlos oder zu gewählten Zeiten – während du weiterhörst.</p></div>
     <div class="f"><h3>DX-Alarm</h3><p>Ein Hinweis, wenn ein nie empfangenes Ensemble reinkommt oder sich Überreichweiten auftun.</p></div>
     <div class="f"><h3>Antenne ausrichten</h3><p>Ein Piepton, der mit dem Signal steigt – so drehst du die Antenne, ohne aufs Handy zu schauen.</p></div>
-    <div class="f"><h3>Tropo-Prognose</h3><p>Stunde für Stunde, damit du weißt, wann sich das Hören lohnt.</p></div>
+    <div class="f"><h3>Ausflug planen</h3><p>Die Tropo-Prognose für die nächsten vier Tage, in welcher Höhe die günstige Schicht liegt und von welchem deiner Orte du am besten hörst – und wie jedes noch fehlende Ensemble laut Gelände ankäme.</p></div>
   </div>
 </div></section>
 
@@ -252,9 +252,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
   </div>
   <div class="feat">
     <div class="f"><h3>Karte und Rekorde</h3><p>Deine Empfänge auf der Karte, mit Entfernungsrekorden pro Land.</p></div>
+    <div class="f"><h3>Geländeprofil</h3><p>Das Gelände zwischen dir und jedem Sender: welcher Berg das Signal verdeckt und von welchem deiner Orte es am besten ankommt.</p></div>
     <div class="f"><h3>Scans vergleichen</h3><p>Jeder Scan wird gespeichert, zum Vergleich mit anderen Tagen und Bedingungen.</p></div>
     <div class="f"><h3>Exportieren</h3><p>Als CSV für die DX-Szene, als PDF mit Karte und als KML für Google Earth.</p></div>
-    <div class="f"><h3>Vom Computer aus</h3><p>Steuere die App im Browser jedes Bildschirms in deinem WLAN.</p></div>
+    <div class="f wide"><h3>Vom Computer aus</h3><p>Steuere die App im Browser jedes Bildschirms in deinem WLAN.</p></div>
   </div>
 </div></section>
 

@@ -25,7 +25,6 @@
   if (want !== 'es' && /^(en|fr|it|de)$/.test(want)) location.replace(want + '/index.html' + location.hash);
 })();
 </script>
-
 <!--HREFLANG--><link rel="alternate" hreflang="es" href="../index.html"><link rel="alternate" hreflang="en" href="index.html"><link rel="alternate" hreflang="fr" href="../fr/index.html"><link rel="alternate" hreflang="it" href="../it/index.html"><link rel="alternate" hreflang="de" href="../de/index.html"><link rel="alternate" hreflang="x-default" href="index.html"><!--/HREFLANG-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -111,6 +110,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .sec .kick{color:var(--g3);font-weight:600;font-size:15px;margin-bottom:10px}
 .sec .txt>p{color:var(--soft);margin-top:14px;max-width:36em}
 .feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.f.wide{grid-column:1/-1}
 .f{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .f p{color:var(--soft);font-size:15px;margin-top:6px}
 .fig{position:relative;min-height:300px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:22px}
@@ -238,7 +238,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
     <div class="f"><h3>Sweeps</h3><p>One round, non-stop or at the times you choose, while you keep listening.</p></div>
     <div class="f"><h3>DX alert</h3><p>An alert when an ensemble you’ve never received comes in or propagation opens up.</p></div>
     <div class="f"><h3>Align the antenna</h3><p>A beep that rises with the signal, so you can turn the antenna without looking at the phone.</p></div>
-    <div class="f"><h3>Tropo forecast</h3><p>Hour by hour, so you know when it’s worth listening.</p></div>
+    <div class="f"><h3>Plan your session</h3><p>The tropo forecast for the next four days, how high the good layer is and which of your places is best to listen from; and how each ensemble you still need would arrive, given the terrain.</p></div>
   </div>
 </div></section>
 
@@ -252,9 +252,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
   </div>
   <div class="feat">
     <div class="f"><h3>Map and records</h3><p>Your catches on the map, with distance records by country.</p></div>
+    <div class="f"><h3>Terrain profile</h3><p>The terrain between you and each transmitter: which mountain blocks the signal and from which of your places it arrives best.</p></div>
     <div class="f"><h3>Compare sweeps</h3><p>Every sweep is saved so you can compare it with other days and other conditions.</p></div>
     <div class="f"><h3>Export</h3><p>As CSV for the DX community, as PDF with a map and as KML for Google Earth.</p></div>
-    <div class="f"><h3>From your computer</h3><p>Control the app from the browser of any screen on your Wi‑Fi.</p></div>
+    <div class="f wide"><h3>From your computer</h3><p>Control the app from the browser of any screen on your Wi‑Fi.</p></div>
   </div>
 </div></section>
 

@@ -25,7 +25,6 @@
   if (want !== 'es' && /^(en|fr|it|de)$/.test(want)) location.replace(want + '/index.html' + location.hash);
 })();
 </script>
-
 <!--HREFLANG--><link rel="alternate" hreflang="es" href="../index.html"><link rel="alternate" hreflang="en" href="../en/index.html"><link rel="alternate" hreflang="fr" href="index.html"><link rel="alternate" hreflang="it" href="../it/index.html"><link rel="alternate" hreflang="de" href="../de/index.html"><link rel="alternate" hreflang="x-default" href="../en/index.html"><!--/HREFLANG-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -111,6 +110,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .sec .kick{color:var(--g3);font-weight:600;font-size:15px;margin-bottom:10px}
 .sec .txt>p{color:var(--soft);margin-top:14px;max-width:36em}
 .feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.f.wide{grid-column:1/-1}
 .f{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .f p{color:var(--soft);font-size:15px;margin-top:6px}
 .fig{position:relative;min-height:300px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:22px}
@@ -238,7 +238,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
     <div class="f"><h3>Balayages</h3><p>Un tour, en continu ou aux heures choisies, pendant que vous continuez à écouter.</p></div>
     <div class="f"><h3>Alerte DX</h3><p>Une alerte quand arrive un multiplex jamais reçu ou que la propagation s’ouvre.</p></div>
     <div class="f"><h3>Orienter l’antenne</h3><p>Un bip qui monte avec le signal, pour tourner l’antenne sans regarder le téléphone.</p></div>
-    <div class="f"><h3>Prévision tropo</h3><p>Heure par heure, pour savoir quand ça vaut la peine d’écouter.</p></div>
+    <div class="f"><h3>Planifier la sortie</h3><p>La tropo prévue pour les quatre prochains jours, à quelle altitude se trouve la bonne couche et depuis lequel de vos lieux il vaut mieux écouter ; et comment arriverait chaque multiplex qui vous manque, selon le relief.</p></div>
   </div>
 </div></section>
 
@@ -252,9 +252,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justif
   </div>
   <div class="feat">
     <div class="f"><h3>Carte et records</h3><p>Vos captures sur la carte, avec les records de distance par pays.</p></div>
+    <div class="f"><h3>Profil du terrain</h3><p>Le relief entre vous et chaque émetteur : quelle montagne bloque le signal et depuis lequel de vos lieux il arrive le mieux.</p></div>
     <div class="f"><h3>Comparer les balayages</h3><p>Chaque balayage est conservé pour le comparer à d’autres jours et d’autres conditions.</p></div>
     <div class="f"><h3>Exporter</h3><p>En CSV pour la communauté DX, en PDF avec carte et en KML pour Google Earth.</p></div>
-    <div class="f"><h3>Depuis l’ordinateur</h3><p>Pilotez l’application depuis le navigateur de n’importe quel écran de votre Wi‑Fi.</p></div>
+    <div class="f wide"><h3>Depuis l’ordinateur</h3><p>Pilotez l’application depuis le navigateur de n’importe quel écran de votre Wi‑Fi.</p></div>
   </div>
 </div></section>
 
